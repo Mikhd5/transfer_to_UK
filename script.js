@@ -58,11 +58,147 @@
   }
 
   // Booking: two-way passenger routes, separate parcel handover point, one WhatsApp flow.
+  // Custom date picker: fixed, viewport-centred calendar instead of the browser's
+  // native popup, which can be clipped or pushed outside narrow form columns.
   const bookingDateInput = document.getElementById('trip-date');
-  if (bookingDateInput) {
-    const now = new Date();
-    const localToday = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-    bookingDateInput.min = localToday;
+  const bookingDateDisplay = document.getElementById('trip-date-display');
+  const datePicker = document.getElementById('tripDatePicker');
+
+  if (bookingDateInput && bookingDateDisplay && datePicker) {
+    const calendar = document.createElement('div');
+    calendar.className = 'date-picker__backdrop';
+    calendar.id = 'tripDateBackdrop';
+    calendar.hidden = true;
+    calendar.innerHTML = `
+      <section class="date-picker__dialog" id="tripDateCalendar" role="dialog" aria-modal="true" aria-labelledby="tripDateMonth">
+        <header class="date-picker__header">
+          <div><span class="date-picker__eyebrow">TRANSFER TO UK</span><h3 id="tripDateMonth"></h3></div>
+          <button class="date-picker__close" type="button" aria-label="Закрити календар">×</button>
+        </header>
+        <div class="date-picker__navigation">
+          <button type="button" data-date-prev aria-label="Попередній місяць">‹</button>
+          <button type="button" data-date-next aria-label="Наступний місяць">›</button>
+        </div>
+        <div class="date-picker__weekdays" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Нд</span></div>
+        <div class="date-picker__days" id="tripDateDays"></div>
+        <footer class="date-picker__footer"><span>Оберіть дату поїздки</span><button type="button" data-date-today>Сьогодні</button></footer>
+      </section>`;
+    document.body.append(calendar);
+
+    const monthTitle = calendar.querySelector('#tripDateMonth');
+    const daysGrid = calendar.querySelector('#tripDateDays');
+    const closeButton = calendar.querySelector('.date-picker__close');
+    const prevButton = calendar.querySelector('[data-date-prev]');
+    const nextButton = calendar.querySelector('[data-date-next]');
+    const todayButton = calendar.querySelector('[data-date-today]');
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    let visibleMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+
+    const toISODate = date => [
+      date.getFullYear(),
+      String(date.getMonth() + 1).padStart(2, '0'),
+      String(date.getDate()).padStart(2, '0')
+    ].join('-');
+
+    const fromISODate = value => {
+      if (!value) return null;
+      const [year, month, day] = value.split('-').map(Number);
+      return new Date(year, month - 1, day);
+    };
+
+    const formatDateLabel = date => new Intl.DateTimeFormat('uk-UA', {
+      day: 'numeric', month: 'long', year: 'numeric'
+    }).format(date);
+
+    const renderCalendar = () => {
+      monthTitle.textContent = new Intl.DateTimeFormat('uk-UA', {
+        month: 'long', year: 'numeric'
+      }).format(visibleMonth);
+      daysGrid.replaceChildren();
+
+      const year = visibleMonth.getFullYear();
+      const month = visibleMonth.getMonth();
+      const firstOffset = (new Date(year, month, 1).getDay() + 6) % 7;
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const selected = fromISODate(bookingDateInput.value);
+
+      for (let i = 0; i < firstOffset; i++) {
+        const blank = document.createElement('span');
+        blank.className = 'date-picker__blank';
+        blank.setAttribute('aria-hidden', 'true');
+        daysGrid.append(blank);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const date = new Date(year, month, day);
+        const button = document.createElement('button');
+        const iso = toISODate(date);
+        button.type = 'button';
+        button.className = 'date-picker__day';
+        button.textContent = String(day);
+        button.dataset.date = iso;
+        button.disabled = date < today;
+        if (date.getTime() === today.getTime()) button.classList.add('is-today');
+        if (selected && iso === toISODate(selected)) button.classList.add('is-selected');
+        button.setAttribute('aria-label', formatDateLabel(date));
+        if (button.classList.contains('is-selected')) button.setAttribute('aria-pressed', 'true');
+        daysGrid.append(button);
+      }
+
+      prevButton.disabled = year === today.getFullYear() && month <= today.getMonth();
+    };
+
+    const closeCalendar = (restoreFocus = true) => {
+      calendar.hidden = true;
+      bookingDateDisplay.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) bookingDateDisplay.focus({ preventScroll: true });
+    };
+
+    const openCalendar = () => {
+      const selected = fromISODate(bookingDateInput.value);
+      visibleMonth = selected
+        ? new Date(selected.getFullYear(), selected.getMonth(), 1)
+        : new Date(today.getFullYear(), today.getMonth(), 1);
+      renderCalendar();
+      calendar.hidden = false;
+      bookingDateDisplay.setAttribute('aria-expanded', 'true');
+      closeButton.focus({ preventScroll: true });
+    };
+
+    bookingDateDisplay.addEventListener('click', openCalendar);
+    bookingDateDisplay.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openCalendar();
+      }
+    });
+    closeButton.addEventListener('click', () => closeCalendar());
+    calendar.addEventListener('click', event => {
+      if (event.target === calendar) closeCalendar();
+      const dayButton = event.target.closest('[data-date]');
+      if (!dayButton || dayButton.disabled) return;
+      bookingDateInput.value = dayButton.dataset.date;
+      bookingDateDisplay.value = formatDateLabel(fromISODate(dayButton.dataset.date));
+      bookingDateDisplay.setCustomValidity('');
+      closeCalendar();
+    });
+    prevButton.addEventListener('click', () => {
+      visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() - 1, 1);
+      renderCalendar();
+    });
+    nextButton.addEventListener('click', () => {
+      visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + 1, 1);
+      renderCalendar();
+    });
+    todayButton.addEventListener('click', () => {
+      bookingDateInput.value = toISODate(today);
+      bookingDateDisplay.value = formatDateLabel(today);
+      closeCalendar();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !calendar.hidden) closeCalendar();
+    });
   }
 
   const form = document.getElementById('bookingForm');
