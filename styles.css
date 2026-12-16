@@ -1336,3 +1336,98 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 @media(max-width:390px){
   .booking-field-hint{margin-top:5px;font-size:8px}
 }
+
+
+/* Booking routes: explicit passenger direction and separate parcel intake point */
+.booking-route-static{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px 14px;
+  margin:0 0 14px;
+  padding:12px 14px;
+  border:1px solid rgba(112,132,112,.16);
+  border-radius:13px;
+  background:rgba(235,240,232,.72);
+}
+.booking-route-static__label{
+  color:#899486;
+  font-size:7px;
+  font-weight:850;
+  letter-spacing:.14em;
+}
+.booking-route-static b{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:#46584a;
+  font-size:11px;
+  font-weight:800;
+}
+.booking-route-static b i{
+  color:#a87973;
+  font-size:15px;
+  font-style:normal;
+}
+.parcel-handover-note{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  margin:16px 0 20px;
+  padding:14px 15px;
+  border:1px solid rgba(168,121,115,.17);
+  border-radius:15px;
+  background:linear-gradient(120deg,rgba(247,239,235,.78),rgba(248,249,244,.9));
+}
+.parcel-handover-note__icon{
+  display:grid;
+  place-items:center;
+  flex:0 0 33px;
+  width:33px;height:33px;
+  border:1px solid rgba(168,121,115,.14);
+  border-radius:50%;
+  background:#fffaf6;
+  color:#a87973;
+}
+.parcel-handover-note__icon svg{display:block;width:17px;height:17px}
+.parcel-handover-note>span:last-child{display:flex;flex-direction:column;gap:4px;min-width:0}
+.parcel-handover-note small{
+  color:#a87973;
+  font-size:7px;
+  font-weight:850;
+  letter-spacing:.13em;
+}
+.parcel-handover-note b{
+  color:#3e4d40;
+  font-size:11px;
+  font-weight:800;
+}
+.parcel-handover-note em{
+  color:#849081;
+  font-size:8px;
+  font-style:normal;
+  line-height:1.55;
+}
+.booking-custom-city[hidden]{display:none!important}
+.booking-form--unified .form-status a{
+  display:inline-block;
+  margin-left:4px;
+  color:#547fa9;
+  font-weight:800;
+  text-decoration:underline;
+  text-underline-offset:2px;
+}
+.booking-form--unified .form-status{font-size:10px;line-height:1.6}
+.booking-form--unified .booking-route-static+ .booking-fields{margin-top:0}
+.booking-form--unified select:disabled{opacity:1}
+@media(max-width:560px){
+  .booking-route-static{align-items:flex-start;flex-direction:column;padding:11px 12px}
+  .parcel-handover-note{gap:10px;padding:12px}
+  .parcel-handover-note b{font-size:10px}
+  .parcel-handover-note em{font-size:8px}
+}
+@media(max-width:390px){
+  .booking-fields--route{grid-template-columns:minmax(0,1fr)}
+  .booking-fields--route .form-field--full{grid-column:1/-1}
+}
