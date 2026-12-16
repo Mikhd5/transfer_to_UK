@@ -128,10 +128,11 @@
       '',
       `Додаткова інформація: ${data.get('details') || 'Немає'}`
     ];
-    const whatsappUrl = `https://wa.me/380988536842?text=${encodeURIComponent(fields.join('\\n'))}`;
+    const whatsappUrl = `https://wa.me/380988536842?text=${encodeURIComponent(fields.join('\n'))}`;
     if (status) status.textContent = 'Відкриваємо WhatsApp із підготовленою заявкою…';
-    const opened = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-    if (!opened) window.location.href = whatsappUrl;
+    const opened = window.open(whatsappUrl, '_blank');
+    if (opened) opened.opener = null;
+    else window.location.href = whatsappUrl;
   });
 
   // Interactive parcel request: destination + parcel type are carried into WhatsApp.
