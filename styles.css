@@ -2068,3 +2068,105 @@ img,video{max-width:100%}
     transition-duration:.01ms!important;
   }
 }
+
+
+/* TRANSFER TO UK — refined motion system
+   Subtle scroll reveals, staggered cards, and restrained hover feedback.
+   Motion is progressively enhanced and respects the user's OS preference. */
+html{scroll-behavior:smooth}
+.js .reveal{
+  opacity:0;
+  transform:translate3d(0,24px,0);
+  transition:
+    opacity .78s cubic-bezier(.22,.72,.24,1),
+    transform .78s cubic-bezier(.22,.72,.24,1);
+  will-change:opacity,transform;
+}
+.js .reveal.is-visible{
+  opacity:1;
+  transform:translate3d(0,0,0);
+  will-change:auto;
+}
+
+/* Small stagger between service cards */
+.js .services__grid .service:nth-child(2){transition-delay:.13s}
+
+/* The two route panels arrive in sequence, followed by the transport marker */
+.js .route-pass .route-pass__country-card{
+  opacity:0;
+  transform:translate3d(0,13px,0);
+  transition:opacity .62s cubic-bezier(.22,.72,.24,1),transform .62s cubic-bezier(.22,.72,.24,1);
+}
+.js .route-pass.is-visible .route-pass__country-card--from{
+  opacity:1;transform:translate3d(0,0,0);transition-delay:.10s;
+}
+.js .route-pass.is-visible .route-pass__country-card--to{
+  opacity:1;transform:translate3d(0,0,0);transition-delay:.20s;
+}
+.js .route-pass .route-pass__vehicle-icon,
+.js .route-pass .route-pass__route-arrow{
+  opacity:0;
+  transform:scale(.88);
+  transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1);
+}
+.js .route-pass.is-visible .route-pass__vehicle-icon,
+.js .route-pass.is-visible .route-pass__route-arrow{
+  opacity:1;
+  transform:scale(1);
+  transition-delay:.27s;
+}
+
+/* Photo motion is limited to a small settling scale, never parallax */
+.parcel-section__image{
+  transform:scale(1.025);
+  transition:transform 1.15s cubic-bezier(.2,.7,.2,1);
+}
+.parcel-section__visual.is-visible .parcel-section__image{transform:scale(1)}
+.promise-section__visual img{
+  transform:scale(1.035);
+  transition:transform 1.25s cubic-bezier(.2,.7,.2,1);
+}
+.promise-section__inner.is-visible .promise-section__visual img{transform:scale(1)}
+
+/* Stagger contact rows as the group enters the viewport */
+.js .contacts-grid .contact-pill{
+  opacity:0;
+  transform:translate3d(0,12px,0);
+  transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1),background .25s ease,box-shadow .25s ease;
+}
+.js .contacts-grid.is-visible .contact-pill{opacity:1;transform:translate3d(0,0,0)}
+.js .contacts-grid.is-visible .contact-pill:nth-child(2){transition-delay:.09s}
+
+/* Small tactile feedback, without motion on touch-only devices */
+.service__icon svg,.booking-switch__option svg,.button__arrow,.text-link span{
+  transition:transform .28s cubic-bezier(.2,.7,.2,1),color .25s ease;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .service:hover .service__icon svg{transform:translateY(-2px) scale(1.06)}
+  .button:hover .button__arrow{transform:translate(3px,-2px)}
+  .booking-switch__option:hover svg{transform:scale(1.06)}
+  .route-pass__country-card{transition:box-shadow .28s ease,border-color .28s ease}
+  .route-pass__country-card:hover{
+    border-color:rgba(168,121,115,.28);
+    box-shadow:0 12px 28px rgba(63,80,61,.07),inset 0 1px 0 rgba(255,255,255,.92);
+  }
+}
+@media(max-width:800px){
+  html{scroll-behavior:smooth}
+  .js .reveal{transform:translate3d(0,16px,0);transition-duration:.62s}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  .js .reveal,
+  .js .reveal.is-visible,
+  .js .route-pass .route-pass__country-card,
+  .js .route-pass .route-pass__vehicle-icon,
+  .js .route-pass .route-pass__route-arrow,
+  .js .contacts-grid .contact-pill{
+    opacity:1!important;
+    transform:none!important;
+    transition:none!important;
+    will-change:auto!important;
+  }
+  .parcel-section__image,.promise-section__visual img{transform:none!important;transition:none!important}
+}
