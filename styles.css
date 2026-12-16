@@ -1729,3 +1729,55 @@ html,body{max-width:100%;overflow-x:clip}
   .date-picker__dialog{animation:none}
   .date-picker__day{transition:none}
 }
+
+
+/* Route section: remove decorative circle and illustrated vehicle icon */
+.route-pass:before{display:none!important;content:none!important}
+.route-pass__journey{isolation:isolate}
+.route-pass__connector{
+  align-self:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:11px;
+  min-width:0;
+  padding:0;
+}
+.route-pass__vehicle-photo{
+  display:block;
+  width:100%;
+  max-width:210px;
+  aspect-ratio:16 / 10;
+  object-fit:cover;
+  object-position:center 55%;
+  overflow:hidden;
+  border:1px solid rgba(112,132,112,.14);
+  border-radius:17px;
+  background:#e4e9e1;
+  box-shadow:0 12px 28px rgba(39,53,40,.11);
+}
+.route-pass__connector-caption{
+  margin:0;
+  color:#899486;
+  font-size:7px;
+  font-weight:800;
+  letter-spacing:.15em;
+  text-align:center;
+}
+@media(max-width:800px){
+  .route-pass__connector{
+    align-items:center;
+    padding:21px 0 23px;
+  }
+  .route-pass__vehicle-photo{
+    width:100%;
+    max-width:none;
+    aspect-ratio:16 / 7.5;
+    border-radius:16px;
+  }
+  .route-pass__connector-caption{margin-top:0}
+}
+@media(max-width:440px){
+  .route-pass__connector{padding:18px 0 20px}
+  .route-pass__vehicle-photo{aspect-ratio:16 / 8.5;border-radius:14px}
+}
