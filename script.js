@@ -248,7 +248,7 @@
       ];
     }
 
-    const whatsappUrl = `https://wa.me/380988536842?text=${encodeURIComponent(fields.join('\\n'))}`;
+    const whatsappUrl = `https://wa.me/380988536842?text=${encodeURIComponent(fields.join('\n'))}`;
     const opened = window.open(whatsappUrl, '_blank');
     if (opened) {
       try { opened.opener = null; } catch { /* Browser-specific safety fallback. */ }
