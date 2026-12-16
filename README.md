@@ -17,8 +17,8 @@ There is one booking form with two modes.
 ### Passenger trips
 
 The passenger direction can be selected both ways:
-- Ukraine → United Kingdom
-- United Kingdom → Ukraine
+- Ukraine to United Kingdom
+- United Kingdom to Ukraine
 
 The departure and arrival city selectors are rebuilt to match the selected direction. Known cities shown on the site are Lviv, Ivano-Frankivsk, London, Canterbury and Maidstone. Each selector also has **Other city**, which opens a custom city field.
 
@@ -26,7 +26,7 @@ Passenger details: date (today or later), passenger count, optional pickup / dro
 
 ### Parcel delivery
 
-The current parcel service flow is Ukraine → United Kingdom. It collects the information needed for a useful first enquiry:
+The current parcel service flow is Ukraine to United Kingdom. It collects the information needed for a useful first enquiry:
 - Sender's city and UK destination city (including an **Other city** option).
 - Parcel type: documents, personal belongings, or box / parcel.
 - Contents description (required) and approximate weight (optional).
