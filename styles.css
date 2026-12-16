@@ -747,9 +747,6 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .contact-pill{min-width:0}
 .contact-pill>span:nth-child(2){min-width:0}
 .contact-pill b{overflow-wrap:anywhere}
-@media(min-width:801px){
-  .service__photo{background-image:none}
-}
 @media(max-width:800px){
   .service{
     display:grid;
@@ -864,4 +861,11 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .route-pass.reveal.is-visible .route-pass__cities span{
     animation:none!important;
   }
+}
+
+/* Mobile media images keep their local, optimized source. */
+.service__photo--passengers{background-image:url("/assets/transfer-to-uk-passengers.jpg")}
+.service__photo--cargo{background-image:url("/assets/transfer-to-uk-parcels.jpg")}
+@media(max-width:800px){
+  .service__photo--passengers,.service__photo--cargo{background-size:cover}
 }
