@@ -182,7 +182,7 @@
       const fromInput = document.getElementById('booking-from');
       const toInput = document.getElementById('booking-to');
       const contentInput = document.getElementById('parcel-content');
-      if (fromInput && !fromInput.value.trim()) fromInput.value = 'Долина';
+      if (fromInput) fromInput.value = 'Долина';
       if (toInput) toInput.value = selectedDestination;
       if (contentInput) contentInput.value = selectedKindLabel;
       document.getElementById('booking')?.scrollIntoView({
