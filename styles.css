@@ -1664,7 +1664,7 @@ html,body{max-width:100%;overflow-x:clip}
 .date-picker__days{grid-auto-rows:40px}
 .date-picker__day{
   display:grid;place-items:center;min-width:0;border:0;border-radius:12px;background:transparent;
-  color:#3e4c40;font:700 12px/1 inherit;cursor:pointer;transition:background .15s,color .15s;
+  color:#3e4c40;font:700 12px/1.2 Manrope,Inter,ui-sans-serif,system-ui,sans-serif;cursor:pointer;transition:background .15s,color .15s;
 }
 .date-picker__day:hover:not(:disabled){background:#e8eee5}
 .date-picker__day:disabled{color:#c4cbc0;cursor:not-allowed}
