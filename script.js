@@ -68,14 +68,46 @@
   const status = document.getElementById('formStatus');
   const modeButtons = form ? [...form.querySelectorAll('[data-booking-mode]')] : [];
   const modePanels = form ? [...form.querySelectorAll('[data-booking-panel]')] : [];
+  const fromSelect = document.getElementById('booking-from');
+  const toSelect = document.getElementById('booking-to');
+  const fromOtherWrap = document.getElementById('booking-from-other-wrap');
+  const toOtherWrap = document.getElementById('booking-to-other-wrap');
+  const fromOtherInput = document.getElementById('booking-from-other');
+  const toOtherInput = document.getElementById('booking-to-other');
+
+  const syncCustomCity = (select, wrap, input) => {
+    if (!select || !wrap || !input) return;
+    const isOther = select.value === 'Інше місто';
+    wrap.hidden = !isOther;
+    input.disabled = !isOther;
+    input.required = isOther;
+    if (!isOther) input.value = '';
+  };
+
+  const syncRouteFields = mode => {
+    if (fromSelect) {
+      const isParcel = mode === 'parcel';
+      if (isParcel) fromSelect.value = 'Долина';
+      fromSelect.disabled = isParcel;
+      fromSelect.setAttribute('aria-disabled', String(isParcel));
+    }
+    syncCustomCity(fromSelect, fromOtherWrap, fromOtherInput);
+    syncCustomCity(toSelect, toOtherWrap, toOtherInput);
+  };
+
+  fromSelect?.addEventListener('change', () => syncCustomCity(fromSelect, fromOtherWrap, fromOtherInput));
+  toSelect?.addEventListener('change', () => syncCustomCity(toSelect, toOtherWrap, toOtherInput));
+
   const setBookingMode = mode => {
     if (!form || !['trip', 'parcel'].includes(mode)) return;
     form.dataset.mode = mode;
+
     modeButtons.forEach(button => {
       const active = button.dataset.bookingMode === mode;
       button.classList.toggle('is-active', active);
       button.setAttribute('aria-pressed', String(active));
     });
+
     modePanels.forEach(panel => {
       const active = panel.dataset.bookingPanel === mode;
       panel.hidden = !active;
@@ -85,6 +117,8 @@
         field.disabled = !active;
       });
     });
+
+    syncRouteFields(mode);
     if (status) status.textContent = '';
   };
 
@@ -93,34 +127,47 @@
   });
   setBookingMode('trip');
 
+  const getCityValue = (select, otherInput) => {
+    if (!select) return '';
+    return select.value === 'Інше місто' ? (otherInput?.value.trim() || 'Інше місто') : select.value;
+  };
+
   form?.addEventListener('submit', event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
 
     const data = new FormData(form);
     const mode = form.dataset.mode || 'trip';
+    const departureCity = mode === 'parcel'
+      ? 'Долина — Нова пошта №1'
+      : getCityValue(fromSelect, fromOtherInput);
+    const arrivalCity = getCityValue(toSelect, toOtherInput);
+
     const common = [
       'Доброго дня! Хочу залишити заявку на TRANSFER TO UK.',
       '',
       `Тип заявки: ${mode === 'trip' ? 'Пасажирська поїздка' : 'Передача посилки'}`,
       `Напрямок: ${data.get('direction')}`,
-      `Місто відправлення: ${data.get('from')}`,
-      `Місто прибуття: ${data.get('to')}`
+      `Місто відправлення: ${departureCity}`,
+      `Місто прибуття: ${arrivalCity}`
     ];
+
     const tripDetails = [
-      `Дата поїздки: ${data.get('trip_date') || 'Не вказана'}`,
-      `Кількість пасажирів: ${data.get('passengers') || 'Не вказана'}`,
+      `Дата поїздки: ${data.get('trip_date')}`,
+      `Кількість пасажирів: ${data.get('passengers')}`,
+      `Адреса прибуття / висадки: ${data.get('trip_dropoff_address')}`,
       `Ім’я: ${data.get('trip_name')}`,
       `Телефон: ${data.get('trip_phone')}`
     ];
+
     const parcelDetails = [
-      `Орієнтовна вага: ${data.get('parcel_weight') || 'Не вказана'}`,
-      `Що у посилці: ${data.get('parcel_content') || 'Не вказано'}`,
-      `Відправник: ${data.get('sender_name')}`,
-      `Телефон відправника: ${data.get('sender_phone')}`,
-      `Отримувач: ${data.get('recipient_name')}`,
-      `Телефон отримувача: ${data.get('recipient_phone')}`
+      `Тип відправлення: ${data.get('parcel_type')}`,
+      `Орієнтовна вага: ${data.get('parcel_weight') ? data.get('parcel_weight') + ' кг' : 'Не вказана'}`,
+      `Адреса отримувача: ${data.get('parcel_recipient_address')}`,
+      `Телефон отримувача: ${data.get('parcel_recipient_phone')}`,
+      `Вміст посилки: ${data.get('parcel_content') || 'Не вказано'}`
     ];
+
     const fields = [
       ...common,
       '',
@@ -128,7 +175,8 @@
       '',
       `Додаткова інформація: ${data.get('details') || 'Немає'}`
     ];
-    const whatsappUrl = `https://wa.me/380988536842?text=${encodeURIComponent(fields.join('\n'))}`;
+
+    const whatsappUrl = `https://wa.me/380988536842?text=${encodeURIComponent(fields.join('\\n'))}`;
     if (status) status.textContent = 'Відкриваємо WhatsApp із підготовленою заявкою…';
     const opened = window.open(whatsappUrl, '_blank');
     if (opened) opened.opener = null;
