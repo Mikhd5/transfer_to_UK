@@ -272,12 +272,7 @@
         <div class="booking-fields booking-fields--route">
           <div class="form-field form-field--full">
             <label for="booking-direction">Напрямок</label>
-            <div class="select-wrap">
-              <select id="booking-direction" name="direction" required>
-                <option value="Україна → Велика Британія" selected>Україна → Велика Британія</option>
-                              </select>
-              <span class="select-wrap__chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 6 4.5 4 4.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </div>
+            <input id="booking-direction" name="direction" value="Україна → Велика Британія" readonly aria-readonly="true">
           </div>
           <div class="form-field"><label for="booking-from">Місто відправлення</label><input id="booking-from" name="from" placeholder="Наприклад, Львів" autocomplete="address-level2" required></div>
           <div class="form-field"><label for="booking-to">Місто прибуття</label><input id="booking-to" name="to" placeholder="Наприклад, Лондон" autocomplete="address-level2" required></div>
