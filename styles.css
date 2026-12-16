@@ -1319,3 +1319,20 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .booking-mode-panel .booking-fields{grid-template-columns:minmax(0,1fr)}
   .booking-mode-panel .form-field--full{grid-column:1/-1}
 }
+
+
+.booking-field-hint{
+  display:block;
+  margin:7px 2px 0;
+  color:#899687;
+  font-size:8px;
+  line-height:1.45;
+}
+.booking-field-hint[hidden]{display:none!important}
+.booking-form--unified .form-field select:disabled:focus{
+  box-shadow:none;
+  background:#e4e9e1;
+}
+@media(max-width:390px){
+  .booking-field-hint{margin-top:5px;font-size:8px}
+}
