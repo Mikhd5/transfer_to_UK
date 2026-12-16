@@ -270,51 +270,121 @@
             <label for="booking-direction">Напрямок</label>
             <input id="booking-direction" name="direction" value="Україна → Велика Британія" readonly aria-readonly="true">
           </div>
-          <div class="form-field"><label for="booking-from">Місто відправлення</label><input id="booking-from" name="from" placeholder="Наприклад, Львів" autocomplete="address-level2" required></div>
-          <div class="form-field"><label for="booking-to">Місто прибуття</label><input id="booking-to" name="to" placeholder="Наприклад, Лондон" autocomplete="address-level2" required></div>
+
+          <div class="form-field">
+            <label for="booking-from">Місто відправлення</label>
+            <div class="select-wrap">
+              <select id="booking-from" name="from" required>
+                <option value="" selected disabled>Оберіть місто</option>
+                <option value="Львів">Львів</option>
+                <option value="Івано-Франківськ">Івано-Франківськ</option>
+                <option value="Долина">Долина</option>
+                <option value="Інше місто">Інше місто</option>
+              </select>
+              <span class="select-wrap__chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 6 4.5 4 4.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="booking-to">Місто прибуття</label>
+            <div class="select-wrap">
+              <select id="booking-to" name="to" required>
+                <option value="" selected disabled>Оберіть місто</option>
+                <option value="Лондон">Лондон</option>
+                <option value="Кентербері">Кентербері</option>
+                <option value="Мейдстоун">Мейдстоун</option>
+                <option value="Інше місто">Інше місто</option>
+              </select>
+              <span class="select-wrap__chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 6 4.5 4 4.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </div>
+
+          <div class="form-field form-field--full booking-custom-city" id="booking-from-other-wrap" hidden>
+            <label for="booking-from-other">Вкажіть місто відправлення</label>
+            <input id="booking-from-other" name="from_other" placeholder="Введіть назву міста" disabled>
+          </div>
+          <div class="form-field form-field--full booking-custom-city" id="booking-to-other-wrap" hidden>
+            <label for="booking-to-other">Вкажіть місто прибуття</label>
+            <input id="booking-to-other" name="to_other" placeholder="Введіть назву міста" disabled>
+          </div>
         </div>
 
         <div class="booking-mode-panel" id="tripFields" data-booking-panel="trip">
           <div class="booking-step">
             <span class="booking-step__number">02</span>
-            <div><b>Деталі поїздки</b><small>Коли та скільки пасажирів</small></div>
+            <div><b>Деталі поїздки</b><small>Дата, пасажири та місце прибуття</small></div>
           </div>
           <div class="booking-fields">
             <div class="form-field">
               <label for="trip-date">Дата поїздки</label>
-              <input id="trip-date" name="trip_date" type="date">
+              <input id="trip-date" name="trip_date" type="date" required>
             </div>
             <div class="form-field">
               <label for="trip-passengers">Кількість пасажирів</label>
               <div class="select-wrap">
-                <select id="trip-passengers" name="passengers">
+                <select id="trip-passengers" name="passengers" required>
                   <option value="1 пасажир" selected>1 пасажир</option>
                   <option value="2 пасажири">2 пасажири</option>
                   <option value="3 пасажири">3 пасажири</option>
                   <option value="4 пасажири">4 пасажири</option>
                   <option value="5 пасажирів">5 пасажирів</option>
-                  <option value="6 або більше">6 або більше</option>
+                  <option value="6 пасажирів">6 пасажирів</option>
+                  <option value="7 пасажирів">7 пасажирів</option>
+                  <option value="8 пасажирів">8 пасажирів</option>
+                  <option value="9 або більше">9 або більше</option>
                 </select>
                 <span class="select-wrap__chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 6 4.5 4 4.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </div>
             </div>
-            <div class="form-field"><label for="trip-name">Ваше ім’я</label><input id="trip-name" name="trip_name" placeholder="Як до вас звертатися" autocomplete="name" required></div>
-            <div class="form-field"><label for="trip-phone">Номер телефону</label><input id="trip-phone" name="trip_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380..." minlength="7" maxlength="25" pattern="[+0-9() .-]{7,25}" title="Введіть номер телефону з кодом країни" required></div>
+            <div class="form-field form-field--full">
+              <label for="trip-dropoff-address">Адреса прибуття / висадки</label>
+              <input id="trip-dropoff-address" name="trip_dropoff_address" placeholder="Місто, вулиця, номер будинку" autocomplete="street-address" required>
+            </div>
+            <div class="form-field">
+              <label for="trip-name">Ваше ім’я</label>
+              <input id="trip-name" name="trip_name" placeholder="Ім’я та прізвище" autocomplete="name" required>
+            </div>
+            <div class="form-field">
+              <label for="trip-phone">Номер телефону</label>
+              <input id="trip-phone" name="trip_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380..." minlength="7" maxlength="25" pattern="[+0-9() .-]{7,25}" title="Введіть номер телефону з кодом країни" required>
+            </div>
           </div>
         </div>
 
         <div class="booking-mode-panel" id="parcelFields" data-booking-panel="parcel" hidden inert>
           <div class="booking-step">
             <span class="booking-step__number">02</span>
-            <div><b>Інформація про посилку</b><small>Що передаєте та кому</small></div>
+            <div><b>Деталі передачі</b><small>Тип посилки, адреса та контакт отримувача</small></div>
           </div>
           <div class="booking-fields">
-            <div class="form-field"><label for="parcel-weight">Орієнтовна вага</label><input id="parcel-weight" name="parcel_weight" placeholder="Наприклад, 5 кг"></div>
-            <div class="form-field"><label for="parcel-content">Що у посилці?</label><input id="parcel-content" name="parcel_content" placeholder="Короткий опис"></div>
-            <div class="form-field"><label for="sender-name">Ім’я відправника</label><input id="sender-name" name="sender_name" placeholder="Ім’я та прізвище" autocomplete="name" required></div>
-            <div class="form-field"><label for="sender-phone">Телефон відправника</label><input id="sender-phone" name="sender_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380..." minlength="7" maxlength="25" pattern="[+0-9() .-]{7,25}" title="Введіть номер телефону з кодом країни" required></div>
-            <div class="form-field"><label for="recipient-name">Ім’я отримувача</label><input id="recipient-name" name="recipient_name" placeholder="Ім’я та прізвище" required></div>
-            <div class="form-field"><label for="recipient-phone">Телефон отримувача</label><input id="recipient-phone" name="recipient_phone" type="tel" inputmode="tel" placeholder="+44..." minlength="7" maxlength="25" pattern="[+0-9() .-]{7,25}" title="Введіть номер телефону з кодом країни" required></div>
+            <div class="form-field">
+              <label for="parcel-type">Що передаєте?</label>
+              <div class="select-wrap">
+                <select id="parcel-type" name="parcel_type" required>
+                  <option value="" selected disabled>Оберіть тип</option>
+                  <option value="Документи">Документи</option>
+                  <option value="Особисті речі">Особисті речі</option>
+                  <option value="Коробка / посилка">Коробка / посилка</option>
+                </select>
+                <span class="select-wrap__chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 6 4.5 4 4.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="parcel-weight">Орієнтовна вага <span>(кг)</span></label>
+              <input id="parcel-weight" name="parcel_weight" type="number" inputmode="decimal" min="0.1" max="50" step="0.1" placeholder="Наприклад, 5">
+            </div>
+            <div class="form-field form-field--full">
+              <label for="parcel-recipient-address">Адреса отримувача у Великій Британії</label>
+              <input id="parcel-recipient-address" name="parcel_recipient_address" placeholder="Місто, вулиця, номер будинку та індекс" autocomplete="street-address" required>
+            </div>
+            <div class="form-field form-field--full">
+              <label for="parcel-recipient-phone">Телефон отримувача</label>
+              <input id="parcel-recipient-phone" name="parcel_recipient_phone" type="tel" inputmode="tel" placeholder="+44..." minlength="7" maxlength="25" pattern="[+0-9() .-]{7,25}" title="Введіть номер телефону з кодом країни" required>
+            </div>
+            <div class="form-field form-field--full">
+              <label for="parcel-content">Що саме у посилці? <span>(необов’язково)</span></label>
+              <input id="parcel-content" name="parcel_content" placeholder="Коротко опишіть вміст">
+            </div>
           </div>
         </div>
 
