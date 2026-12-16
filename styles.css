@@ -224,3 +224,177 @@
   .service__photo{width:38%;right:12px}
   .service h3{font-size:26px}
 }
+
+
+/* Route section — editorial cartography, aligned with the TRANSFER TO UK palette */
+.route-map--editorial{
+  display:block;
+  padding:0;
+  overflow:hidden;
+  border:1px solid rgba(151,184,218,.18);
+  border-radius:34px;
+  background:linear-gradient(145deg,rgba(18,39,62,.98),rgba(9,27,46,.98));
+  box-shadow:0 28px 75px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.055);
+}
+.route-map__head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:27px 32px 22px;
+  border-bottom:1px solid rgba(173,201,229,.1);
+}
+.route-map__head-title{display:flex;flex-direction:column;gap:8px}
+.route-map__eyebrow{
+  color:#8db9f2;
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:.2em;
+}
+.route-map__head-title strong{
+  color:#f3f6fa;
+  font-size:17px;
+  font-weight:700;
+  letter-spacing:-.025em;
+}
+.route-map__direction{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex:0 0 auto;
+  padding:11px 15px;
+  border:1px solid rgba(143,186,255,.2);
+  border-radius:99px;
+  background:rgba(143,186,255,.07);
+  color:#d5e5f7;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.12em;
+}
+.route-map__direction b{color:#dfbd7a;font-size:17px;font-weight:500}
+.route-map__canvas{
+  position:relative;
+  margin:0;
+  overflow:hidden;
+  background:#0b1c30;
+}
+.route-map__canvas:after{
+  position:absolute;
+  inset:0;
+  content:"";
+  pointer-events:none;
+  background:linear-gradient(90deg,rgba(9,27,46,.08),transparent 16%,transparent 84%,rgba(9,27,46,.08));
+}
+.route-map__canvas img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:1200/590;
+  object-fit:cover;
+}
+.route-map__details{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);
+  align-items:center;
+  gap:24px;
+  padding:24px 32px 27px;
+  border-top:1px solid rgba(173,201,229,.1);
+  background:linear-gradient(90deg,rgba(255,255,255,.025),rgba(255,255,255,.012));
+}
+.route-map__detail{
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  min-width:0;
+}
+.route-map__detail-index{
+  display:grid;
+  place-items:center;
+  flex:0 0 31px;
+  width:31px;height:31px;
+  border:1px solid rgba(143,186,255,.22);
+  border-radius:50%;
+  color:#9fc6f7;
+  font-size:8px;
+  font-weight:800;
+}
+.route-map__detail--destination .route-map__detail-index{
+  border-color:rgba(223,189,122,.3);
+  color:#dfbd7a;
+}
+.route-map__detail small,.route-map__detail b{display:block}
+.route-map__detail small{
+  margin:1px 0 6px;
+  color:#8da4bd;
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:.16em;
+}
+.route-map__detail b{
+  color:#f4f7fb;
+  font-size:17px;
+  font-weight:750;
+  letter-spacing:-.025em;
+}
+.route-map__detail p{
+  margin:6px 0 0;
+  color:rgba(218,230,242,.62);
+  font-size:10px;
+  line-height:1.55;
+}
+.route-map__detail p i{
+  margin:0 4px;
+  color:#dfbd7a;
+  font-style:normal;
+}
+.route-map__detail-separator{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  color:#7e99b5;
+}
+.route-map__detail-separator span{
+  font-size:7px;
+  font-weight:800;
+  letter-spacing:.15em;
+}
+.route-map__detail-separator b{
+  color:#dfbd7a;
+  font-size:23px;
+  font-weight:400;
+}
+.routes-note{
+  border:1px solid rgba(143,186,255,.09);
+  background:rgba(255,255,255,.045);
+}
+.routes-note a{color:#9fc6f7}
+.routes-note a:hover{color:#fff}
+@media(max-width:800px){
+  .route-map--editorial{border-radius:27px}
+  .route-map__head{padding:21px 22px 18px}
+  .route-map__head-title strong{font-size:14px;line-height:1.35}
+  .route-map__direction{gap:8px;padding:9px 12px;font-size:9px}
+  .route-map__canvas img{min-height:180px;object-fit:cover}
+  .route-map__details{
+    grid-template-columns:1fr;
+    gap:19px;
+    padding:21px 23px 23px;
+  }
+  .route-map__detail-separator{
+    flex-direction:row;
+    justify-content:flex-start;
+    padding-left:45px;
+  }
+  .route-map__detail-separator b{transform:rotate(90deg);font-size:19px}
+  .route-map__detail b{font-size:15px}
+  .route-map__detail p{font-size:10px}
+}
+@media(max-width:440px){
+  .route-map__head{align-items:flex-start;gap:10px;padding:19px 17px 16px}
+  .route-map__head-title strong{max-width:215px;font-size:13px}
+  .route-map__direction{gap:7px;padding:8px 10px;font-size:8px}
+  .route-map__canvas img{min-height:160px}
+  .route-map__details{padding:19px 18px 21px}
+}
