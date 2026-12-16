@@ -12,11 +12,27 @@ Use the repository as a static project. Framework preset: **Other**. Build comma
 
 ## Unified booking form
 
-All requests are submitted through one form with two modes:
-- **Passenger trip:** route, travel date, passenger count, contact name and phone.
-- **Parcel delivery:** route, estimated weight, parcel contents, sender and recipient contacts.
+All requests use one form with two modes.
 
-The parcel information section only displays the fixed drop-off point and receiving contact in Dolyna. Its call-to-action switches the unified form to **Parcel** mode and pre-fills the departure city. There is no second parcel form or selector.
+### Passenger trip
+
+- Departure city: Lviv, Ivano-Frankivsk, Dolyna, or another city.
+- Destination: London, Canterbury, Maidstone, or another city.
+- Travel date (must be today or later).
+- Passenger count (1–9+).
+- Arrival / drop-off address.
+- Passenger name and contact phone.
+
+### Parcel delivery
+
+- Drop-off point is fixed to Dolyna, Nova Poshta branch No. 1.
+- Destination: London, Canterbury, Maidstone, or another city.
+- Parcel type: documents, personal belongings, or box / parcel.
+- Approximate weight (optional).
+- Recipient's full UK delivery address and phone.
+- Parcel contents / description (optional).
+
+The parcel information section only displays the fixed drop-off point and receiving contact in Dolyna. Its call-to-action switches the unified form to **Parcel** mode and pre-fills the departure point. There is no second parcel form or selector.
 
 Both modes prepare a structured WhatsApp message to **+380 988 536 842**. Visitors review and send the message themselves; form submissions are not stored by this static website.
 
