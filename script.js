@@ -335,10 +335,16 @@
 
   form?.addEventListener('submit', event => {
     event.preventDefault();
+    const mode = form.dataset.mode || 'trip';
+    if (mode === 'trip' && bookingDateInput && !bookingDateInput.value) {
+      if (status) status.textContent = 'Оберіть дату поїздки, щоб продовжити.';
+      bookingDateDisplay?.focus({ preventScroll: true });
+      bookingDateDisplay?.click();
+      return;
+    }
     if (!form.reportValidity()) return;
 
     const data = new FormData(form);
-    const mode = form.dataset.mode || 'trip';
     let fields = [];
 
     if (mode === 'trip') {
