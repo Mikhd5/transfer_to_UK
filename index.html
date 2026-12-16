@@ -19,6 +19,7 @@
   <noscript><style>#preloader{display:none!important}.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
+  <a class="skip-link" href="#mainContent">Перейти до основного вмісту</a>
   <div class="preloader" id="preloader" role="status" aria-label="Завантаження TRANSFER TO UK">
     <div class="preloader__content">
       <div class="preloader__art" role="img" aria-label="TRANSFER TO UK — об’ємний логотип із прапором Великої Британії">
@@ -49,7 +50,7 @@
     <a class="mobile-menu__wa" href="https://wa.me/380988536842" target="_blank" rel="noopener">Написати у WhatsApp ↗</a>
   </div>
 
-  <main>
+  <main id="mainContent">
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero__desktop-video" aria-hidden="true">
         <video muted loop playsinline preload="none" poster="london-poster.webp">
@@ -186,7 +187,7 @@
 
     <section class="parcel-section section" id="parcels">
       <div class="parcel-section__visual reveal" aria-label="Посилка для міжнародної доставки до Великої Британії">
-        <img class="parcel-section__image" src="/parcel-hero.jpg" alt="Картонна посилка для доставки до Великої Британії на темно-синьому тлі" width="1587" height="991" loading="lazy" decoding="async">
+        <img class="parcel-section__image" src="/assets/transfer-to-uk-parcels.jpg" alt="Фотографія посилок, підготовлених до міжнародної доставки" loading="lazy" decoding="async">
         <div class="parcel-visual__caption"><span></span> PARCEL DELIVERY</div>
       </div>
 
@@ -243,7 +244,6 @@
           >
           <span class="promise-section__photo-shade" aria-hidden="true"></span>
         </div>
-        <div class="promise-section__ring" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -460,7 +460,8 @@
           <span class="booking-submit__label">Відкрити WhatsApp із заявкою</span>
           <span class="button__arrow" aria-hidden="true">↗</span>
         </button>
-        <p class="form-privacy">WhatsApp відкриється з уже підготовленим повідомленням. Перевірте дані та натисніть «Надіслати» у чаті.</p>
+        <p class="form-privacy">Сайт не зберігає заявку. WhatsApp відкриє підготовлене повідомлення: перевірте дані та натисніть «Надіслати» у чаті.</p>
+        <noscript><p class="form-noscript">Для підготовки заявки потрібен JavaScript. Також можна зателефонувати: <a href="tel:+380988536842">+380 988 536 842</a>.</p></noscript>
         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
       </form>
     </section>

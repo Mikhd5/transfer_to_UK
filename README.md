@@ -44,7 +44,7 @@ Both modes prepare a structured WhatsApp message to **+380 988 536 842**. Visito
 - `london-mobile.mp4` — mobile hero video. Loaded only on mobile.
 - `london-poster.webp` — shared video poster and social preview.
 - `assets/transfer-to-uk-passengers.jpg` — passenger-service card photo.
-- `assets/transfer-to-uk-parcels.jpg` — parcel-service card photo.
+- `assets/transfer-to-uk-parcels.jpg` — parcel-service card and parcel-section photograph.
 - `assets/Mercedes-Benz Sprinter vid Westminsterpalatset.png` — uploaded photo for the personal-contact section.
 - `assets/transfer-to-uk-round.webp` — brand emblem used in the header and footer.
 - `favicon.svg` — custom minimal route mark.
@@ -54,3 +54,10 @@ The hero videos respect the device's reduced-motion preference. The page uses lo
 ## Content to confirm before launch
 
 Confirm the actual route availability / schedule in both passenger directions, destination coverage, passenger and baggage conditions, parcel terms, the precise carrier handover point in Dolyna, and the intended WhatsApp contact.
+
+
+## Audit notes
+
+The parcel section uses the existing local parcel photograph and the route graphic uses inline SVG, not an external stock-photo request. The booking calendar is a viewport-centred accessible dialog with keyboard focus handling. Hero video playback is skipped when the browser requests reduced motion, data saving, or reports a 2G connection.
+
+The static form does not store or automatically submit personal data. It builds a WhatsApp message addressed to the listed contact; the visitor must review and send it in WhatsApp.

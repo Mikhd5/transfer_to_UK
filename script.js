@@ -72,7 +72,7 @@
     calendar.innerHTML = `
       <section class="date-picker__dialog" id="tripDateCalendar" role="dialog" aria-modal="true" aria-labelledby="tripDateMonth">
         <header class="date-picker__header">
-          <div><span class="date-picker__eyebrow">TRANSFER TO UK</span><h3 id="tripDateMonth"></h3></div>
+          <div><span class="date-picker__eyebrow">TRANSFER TO UK</span><h3 id="tripDateMonth" aria-live="polite"></h3></div>
           <button class="date-picker__close" type="button" aria-label="Закрити календар">×</button>
         </header>
         <div class="date-picker__navigation">
@@ -151,6 +151,7 @@
 
     const closeCalendar = (restoreFocus = true) => {
       calendar.hidden = true;
+      document.body.classList.remove('is-calendar-open');
       bookingDateDisplay.setAttribute('aria-expanded', 'false');
       if (restoreFocus) bookingDateDisplay.focus({ preventScroll: true });
     };
@@ -162,6 +163,7 @@
         : new Date(today.getFullYear(), today.getMonth(), 1);
       renderCalendar();
       calendar.hidden = false;
+      document.body.classList.add('is-calendar-open');
       bookingDateDisplay.setAttribute('aria-expanded', 'true');
       closeButton.focus({ preventScroll: true });
     };
@@ -194,10 +196,34 @@
     todayButton.addEventListener('click', () => {
       bookingDateInput.value = toISODate(today);
       bookingDateDisplay.value = formatDateLabel(today);
+      bookingDateDisplay.setCustomValidity('');
       closeCalendar();
     });
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && !calendar.hidden) closeCalendar();
+      if (calendar.hidden) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeCalendar();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+
+      const focusable = [...calendar.querySelectorAll(
+        'button:not(:disabled), a[href], input:not(:disabled), [tabindex]:not([tabindex="-1"])'
+      )];
+      if (!focusable.length) {
+        event.preventDefault();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     });
   }
 
@@ -403,7 +429,7 @@
     const opened = window.open(whatsappUrl, '_blank');
     if (opened) {
       try { opened.opener = null; } catch { /* Browser-specific safety fallback. */ }
-      if (status) status.textContent = 'Заявку підготовлено. У WhatsApp перевірте повідомлення та натисніть «Надіслати».';
+      if (status) status.textContent = 'Повідомлення з заявкою відкрито у WhatsApp. Перевірте дані та натисніть «Надіслати».';
     } else {
       if (status) {
         status.textContent = 'Браузер заблокував нову вкладку. Натисніть, щоб відкрити WhatsApp: ';
@@ -437,6 +463,13 @@
   // This avoids downloading the desktop 4K video on mobile devices.
   const heroMedia = window.matchMedia('(max-width: 800px)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const networkConnection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const shouldSkipHeroVideo = () => (
+    reducedMotion.matches ||
+    document.hidden ||
+    networkConnection?.saveData === true ||
+    ['slow-2g', '2g'].includes(networkConnection?.effectiveType || '')
+  );
   const desktopHeroVideo = document.querySelector('.hero__desktop-video video');
   const mobileHeroVideo = document.querySelector('.hero__video');
   let activeHeroVideo = null;
@@ -446,7 +479,11 @@
     const inactiveVideo = heroMedia.matches ? desktopHeroVideo : mobileHeroVideo;
     if (inactiveVideo && !inactiveVideo.paused) inactiveVideo.pause();
     activeHeroVideo = nextVideo;
-    if (!activeHeroVideo || reducedMotion.matches || document.hidden) return;
+    if (!activeHeroVideo) return;
+    if (shouldSkipHeroVideo()) {
+      if (!activeHeroVideo.paused) activeHeroVideo.pause();
+      return;
+    }
     activeHeroVideo.play().catch(() => {
       // The poster stays visible when autoplay is unavailable or blocked.
     });
@@ -460,6 +497,7 @@
     heroMedia.addListener(syncHeroVideo);
     reducedMotion.addListener(syncHeroVideo);
   }
+  networkConnection?.addEventListener?.('change', syncHeroVideo);
   document.addEventListener('visibilitychange', () => {
     if (!activeHeroVideo) return;
     if (document.hidden) activeHeroVideo.pause();
