@@ -250,72 +250,63 @@
         <div class="booking-switch" role="group" aria-label="Оберіть тип заявки">
           <button class="booking-switch__option is-active" type="button" data-booking-mode="trip" aria-pressed="true">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3h9A2.5 2.5 0 0 1 19 5.5V18H5V5.5Z" stroke="currentColor" stroke-width="1.5"/><path d="M6 9h12M8 6.2h2m4 0h2M8 18v2m8-2v2M3 13h2m14 0h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="14.5" r="1" fill="currentColor"/><circle cx="16" cy="14.5" r="1" fill="currentColor"/></svg>
-            <span>Поїздка</span>
-            <small>Пасажирське перевезення</small>
+            <span>Поїздка</span><small>Пасажирське перевезення</small>
           </button>
           <button class="booking-switch__option" type="button" data-booking-mode="parcel" aria-pressed="false">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 2.8 8 4.4v9.6l-8 4.4-8-4.4V7.2l8-4.4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m4.2 7.3 7.8 4.4 7.8-4.4M12 11.7v9.2" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-            <span>Посилка</span>
-            <small>Передача речей та документів</small>
+            <span>Посилка</span><small>Передача речей та документів</small>
           </button>
-        </div>
-
-        <div class="booking-step">
-          <span class="booking-step__number">01</span>
-          <div><b>Маршрут</b><small>Звідки та куди прямуєте</small></div>
-        </div>
-
-        <div class="booking-fields booking-fields--route">
-          <div class="form-field form-field--full">
-            <label for="booking-direction">Напрямок</label>
-            <input id="booking-direction" name="direction" value="Україна → Велика Британія" readonly aria-readonly="true">
-          </div>
-
-          <div class="form-field">
-            <label for="booking-from">Місто відправлення</label>
-            <div class="select-wrap">
-              <select id="booking-from" name="from" required>
-                <option value="" selected disabled>Оберіть місто</option>
-                <option value="Львів">Львів</option>
-                <option value="Івано-Франківськ">Івано-Франківськ</option>
-                <option value="Долина">Долина</option>
-                <option value="Інше місто">Інше місто</option>
-              </select>
-              <span class="select-wrap__chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 6 4.5 4 4.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </div>
-            <small class="booking-field-hint" id="parcelOriginHint" hidden>Передача посилки: Долина, Нова пошта №1.</small>
-          </div>
-
-          <div class="form-field">
-            <label for="booking-to">Місто прибуття</label>
-            <div class="select-wrap">
-              <select id="booking-to" name="to" required>
-                <option value="" selected disabled>Оберіть місто</option>
-                <option value="Лондон">Лондон</option>
-                <option value="Кентербері">Кентербері</option>
-                <option value="Мейдстоун">Мейдстоун</option>
-                <option value="Інше місто">Інше місто</option>
-              </select>
-              <span class="select-wrap__chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 6 4.5 4 4.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </div>
-          </div>
-
-          <div class="form-field form-field--full booking-custom-city" id="booking-from-other-wrap" hidden>
-            <label for="booking-from-other">Вкажіть місто відправлення</label>
-            <input id="booking-from-other" name="from_other" placeholder="Введіть назву міста" disabled>
-          </div>
-          <div class="form-field form-field--full booking-custom-city" id="booking-to-other-wrap" hidden>
-            <label for="booking-to-other">Вкажіть місто прибуття</label>
-            <input id="booking-to-other" name="to_other" placeholder="Введіть назву міста" disabled>
-          </div>
         </div>
 
         <div class="booking-mode-panel" id="tripFields" data-booking-panel="trip">
           <div class="booking-step">
-            <span class="booking-step__number">02</span>
-            <div><b>Деталі поїздки</b><small>Дата, пасажири та місце прибуття</small></div>
+            <span class="booking-step__number">01</span>
+            <div><b>Маршрут та поїздка</b><small>Вкажіть напрямок і міста</small></div>
           </div>
-          <div class="booking-fields">
+          <div class="booking-fields booking-fields--route">
+            <div class="form-field form-field--full">
+              <label for="trip-direction">Напрямок поїздки</label>
+              <div class="select-wrap">
+                <select id="trip-direction" name="trip_direction" required>
+                  <option value="Україна → Велика Британія" selected>Україна → Велика Британія</option>
+                  <option value="Велика Британія → Україна">Велика Британія → Україна</option>
+                </select>
+                <span class="select-wrap__chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 6 4.5 4 4.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="trip-from" id="trip-from-label">Місто відправлення в Україні</label>
+              <div class="select-wrap">
+                <select id="trip-from" name="trip_from" required>
+                  <option value="" selected disabled>Оберіть місто</option>
+                  <option value="Львів">Львів</option>
+                  <option value="Івано-Франківськ">Івано-Франківськ</option>
+                  <option value="Інше місто">Інше місто</option>
+                </select>
+                <span class="select-wrap__chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 6 4.5 4 4.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="trip-to" id="trip-to-label">Місто прибуття у Великій Британії</label>
+              <div class="select-wrap">
+                <select id="trip-to" name="trip_to" required>
+                  <option value="" selected disabled>Оберіть місто</option>
+                  <option value="Лондон">Лондон</option>
+                  <option value="Кентербері">Кентербері</option>
+                  <option value="Мейдстоун">Мейдстоун</option>
+                  <option value="Інше місто">Інше місто</option>
+                </select>
+                <span class="select-wrap__chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 6 4.5 4 4.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </div>
+            <div class="form-field form-field--full booking-custom-city" id="trip-from-other-wrap" hidden>
+              <label for="trip-from-other">Вкажіть місто відправлення</label>
+              <input id="trip-from-other" name="trip_from_other" placeholder="Введіть назву міста" disabled>
+            </div>
+            <div class="form-field form-field--full booking-custom-city" id="trip-to-other-wrap" hidden>
+              <label for="trip-to-other">Вкажіть місто прибуття</label>
+              <input id="trip-to-other" name="trip_to_other" placeholder="Введіть назву міста" disabled>
+            </div>
             <div class="form-field">
               <label for="trip-date">Дата поїздки</label>
               <input id="trip-date" name="trip_date" type="date" required>
@@ -337,29 +328,57 @@
                 <span class="select-wrap__chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 6 4.5 4 4.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </div>
             </div>
+          </div>
+
+          <div class="booking-step"><span class="booking-step__number">02</span><div><b>Контактні дані</b><small>Як із вами зв’язатися</small></div></div>
+          <div class="booking-fields">
+            <div class="form-field"><label for="trip-name">Ваше ім’я</label><input id="trip-name" name="trip_name" placeholder="Ім’я та прізвище" autocomplete="name" minlength="2" maxlength="80" required></div>
+            <div class="form-field"><label for="trip-phone">Номер телефону</label><input id="trip-phone" name="trip_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 або +44..." minlength="7" maxlength="25" pattern="[+0-9() .-]{7,25}" title="Введіть номер телефону з кодом країни" required></div>
             <div class="form-field form-field--full">
-              <label for="trip-dropoff-address">Адреса прибуття / висадки</label>
-              <input id="trip-dropoff-address" name="trip_dropoff_address" placeholder="Місто, вулиця, номер будинку" autocomplete="street-address" required>
-            </div>
-            <div class="form-field">
-              <label for="trip-name">Ваше ім’я</label>
-              <input id="trip-name" name="trip_name" placeholder="Ім’я та прізвище" autocomplete="name" required>
-            </div>
-            <div class="form-field">
-              <label for="trip-phone">Номер телефону</label>
-              <input id="trip-phone" name="trip_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380..." minlength="7" maxlength="25" pattern="[+0-9() .-]{7,25}" title="Введіть номер телефону з кодом країни" required>
+              <label for="trip-address" id="trip-address-label">Адреса або деталі місця посадки / висадки <span>(необов’язково)</span></label>
+              <input id="trip-address" name="trip_address" placeholder="Вулиця, номер будинку або зручне місце">
             </div>
           </div>
         </div>
 
         <div class="booking-mode-panel" id="parcelFields" data-booking-panel="parcel" hidden inert>
-          <div class="booking-step">
-            <span class="booking-step__number">02</span>
-            <div><b>Деталі передачі</b><small>Тип посилки, адреса та контакт отримувача</small></div>
+          <div class="booking-step"><span class="booking-step__number">01</span><div><b>Звідки та куди надіслати</b><small>Вкажіть місто відправника й місто отримання</small></div></div>
+          <div class="booking-route-static">
+            <span class="booking-route-static__label">НАПРЯМОК ДОСТАВКИ</span>
+            <b>Україна <i>→</i> Велика Британія</b>
           </div>
+          <div class="booking-fields booking-fields--route">
+            <div class="form-field">
+              <label for="parcel-from-city">Місто, звідки надсилаєте</label>
+              <input id="parcel-from-city" name="parcel_from_city" placeholder="Наприклад, Київ, Львів, Долина" required>
+            </div>
+            <div class="form-field">
+              <label for="parcel-to-city">Місто отримання у Великій Британії</label>
+              <div class="select-wrap">
+                <select id="parcel-to-city" name="parcel_to_city" required>
+                  <option value="" selected disabled>Оберіть місто</option>
+                  <option value="Лондон">Лондон</option>
+                  <option value="Кентербері">Кентербері</option>
+                  <option value="Мейдстоун">Мейдстоун</option>
+                  <option value="Інше місто">Інше місто</option>
+                </select>
+                <span class="select-wrap__chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 6 4.5 4 4.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </div>
+            <div class="form-field form-field--full booking-custom-city" id="parcel-to-other-wrap" hidden>
+              <label for="parcel-to-other">Вкажіть місто отримання</label>
+              <input id="parcel-to-other" name="parcel_to_other" placeholder="Введіть назву міста" disabled>
+            </div>
+          </div>
+          <div class="parcel-handover-note">
+            <span class="parcel-handover-note__icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M10 17s5-4.7 5-9A5 5 0 1 0 5 8c0 4.3 5 9 5 9Z" stroke="currentColor" stroke-width="1.4"/><circle cx="10" cy="8" r="1.7" stroke="currentColor" stroke-width="1.4"/></svg></span>
+            <span><small>ПУНКТ ПЕРЕДАЧІ ПЕРЕВІЗНИКУ</small><b>Нова пошта №1, м. Долина</b><em>Це місце, куди надходить посилка для перевізника. Долина не є містом відправника.</em></span>
+          </div>
+
+          <div class="booking-step"><span class="booking-step__number">02</span><div><b>Деталі посилки</b><small>Що передаєте та куди доставити</small></div></div>
           <div class="booking-fields">
             <div class="form-field">
-              <label for="parcel-type">Що передаєте?</label>
+              <label for="parcel-type">Тип відправлення</label>
               <div class="select-wrap">
                 <select id="parcel-type" name="parcel_type" required>
                   <option value="" selected disabled>Оберіть тип</option>
@@ -370,39 +389,26 @@
                 <span class="select-wrap__chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3.5 6 4.5 4 4.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </div>
             </div>
-            <div class="form-field">
-              <label for="parcel-weight">Орієнтовна вага <span>(кг)</span></label>
-              <input id="parcel-weight" name="parcel_weight" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="Наприклад, 5">
-            </div>
-            <div class="form-field form-field--full">
-              <label for="parcel-recipient-address">Адреса отримувача у Великій Британії</label>
-              <input id="parcel-recipient-address" name="parcel_recipient_address" placeholder="Місто, вулиця, номер будинку та індекс" autocomplete="street-address" required>
-            </div>
-            <div class="form-field form-field--full">
-              <label for="parcel-recipient-phone">Телефон отримувача</label>
-              <input id="parcel-recipient-phone" name="parcel_recipient_phone" type="tel" inputmode="tel" placeholder="+44..." minlength="7" maxlength="25" pattern="[+0-9() .-]{7,25}" title="Введіть номер телефону з кодом країни" required>
-            </div>
-            <div class="form-field form-field--full">
-              <label for="parcel-content">Що саме у посилці? <span>(необов’язково)</span></label>
-              <input id="parcel-content" name="parcel_content" placeholder="Коротко опишіть вміст">
-            </div>
+            <div class="form-field"><label for="parcel-weight">Орієнтовна вага <span>(кг)</span></label><input id="parcel-weight" name="parcel_weight" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="Наприклад, 5"></div>
+            <div class="form-field form-field--full"><label for="parcel-recipient-address">Адреса отримувача у Великій Британії</label><input id="parcel-recipient-address" name="parcel_recipient_address" placeholder="Місто, вулиця, номер будинку та індекс" autocomplete="street-address" required></div>
+            <div class="form-field"><label for="parcel-recipient-phone">Телефон отримувача</label><input id="parcel-recipient-phone" name="parcel_recipient_phone" type="tel" inputmode="tel" placeholder="+44..." minlength="7" maxlength="25" pattern="[+0-9() .-]{7,25}" title="Введіть номер телефону з кодом країни" required></div>
+            <div class="form-field"><label for="parcel-sender-name">Ваше ім’я</label><input id="parcel-sender-name" name="parcel_sender_name" placeholder="Ім’я та прізвище" autocomplete="name" minlength="2" maxlength="80" required></div>
+            <div class="form-field form-field--full"><label for="parcel-sender-phone">Ваш номер телефону</label><input id="parcel-sender-phone" name="parcel_sender_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380..." minlength="7" maxlength="25" pattern="[+0-9() .-]{7,25}" title="Введіть номер телефону з кодом країни" required></div>
+            <div class="form-field form-field--full"><label for="parcel-content">Що саме у посилці? <span>(необов’язково)</span></label><input id="parcel-content" name="parcel_content" maxlength="180" placeholder="Коротко опишіть вміст"></div>
           </div>
         </div>
 
-        <div class="booking-step booking-step--optional">
-          <span class="booking-step__number">03</span>
-          <div><b>Додаткова інформація</b><small>Необов’язково</small></div>
-        </div>
+        <div class="booking-step booking-step--optional"><span class="booking-step__number">03</span><div><b>Додаткова інформація</b><small>Необов’язково</small></div></div>
         <div class="form-field form-field--full booking-comment">
           <label for="booking-details">Коментар <span>(необов’язково)</span></label>
-          <textarea id="booking-details" name="details" rows="3" placeholder="Багаж, побажання або додаткова інформація"></textarea>
+          <textarea id="booking-details" name="details" rows="3" maxlength="500" placeholder="Багаж, побажання або додаткова інформація"></textarea>
         </div>
 
         <button class="button button--primary booking-form__submit" type="submit">
-          <span class="booking-submit__label">Підготувати заявку у WhatsApp</span>
+          <span class="booking-submit__label">Відкрити WhatsApp із заявкою</span>
           <span class="button__arrow" aria-hidden="true">↗</span>
         </button>
-        <p class="form-privacy">Після натискання відкриється WhatsApp із заповненою заявкою. Перевірте дані та надішліть повідомлення.</p>
+        <p class="form-privacy">WhatsApp відкриється з уже підготовленим повідомленням. Перевірте дані та натисніть «Надіслати» у чаті.</p>
         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
       </form>
     </section>
