@@ -69,6 +69,7 @@
   const status = document.getElementById('formStatus');
   const modeButtons = form ? [...form.querySelectorAll('[data-booking-mode]')] : [];
   const modePanels = form ? [...form.querySelectorAll('[data-booking-panel]')] : [];
+  const optionalStepNumber = form?.querySelector('.booking-step--optional .booking-step__number');
 
   const tripDirection = document.getElementById('trip-direction');
   const tripFrom = document.getElementById('trip-from');
@@ -174,6 +175,7 @@
       });
     });
 
+    if (optionalStepNumber) optionalStepNumber.textContent = mode === 'parcel' ? '04' : '03';
     if (status) status.textContent = '';
   };
 
