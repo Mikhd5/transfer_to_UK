@@ -1566,3 +1566,166 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .promise-section__inner{min-height:520px}
   .promise-section__visual img{object-position:60% center}
 }
+
+
+/* Layout hardening: prevent grid min-content overflow and overlapping columns. */
+html,body{max-width:100%;overflow-x:clip}
+.section,.routes-section__inner,.contacts-section__inner{min-width:0}
+.parcel-section{
+  grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  gap:clamp(28px,4.2vw,68px);
+}
+.parcel-section__visual{
+  display:block;
+  width:100%;
+  min-width:0;
+  min-height:0;
+  aspect-ratio:1.42 / 1;
+  align-self:center;
+  border-radius:34px;
+}
+.parcel-section__image{object-fit:cover}
+.parcel-section__copy{min-width:0;max-width:100%;padding:0}
+.parcel-section h2{max-width:100%;font-size:clamp(36px,4vw,58px);overflow-wrap:normal}
+.parcel-section__lead{max-width:100%}
+.parcel-dropoff{min-width:0}
+.parcel-dropoff .parcel-details{grid-template-columns:repeat(2,minmax(0,1fr))}
+.parcel-dropoff .parcel-details__row{min-width:0}
+.parcel-dropoff .parcel-details__row>span:last-child{min-width:0}
+.parcel-dropoff .parcel-details__row b{overflow-wrap:anywhere}
+
+.booking-section{
+  grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);
+  gap:clamp(28px,4vw,64px);
+}
+.booking-intro,.booking-form{min-width:0;width:100%}
+.booking-intro{position:static}
+.booking-form--unified{padding:clamp(22px,2.4vw,34px);border-radius:28px}
+.booking-fields,.booking-fields--route{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
+.booking-fields .form-field,.booking-fields .form-field--full{min-width:0;max-width:100%;margin:0}
+.booking-fields .form-field--full{grid-column:1/-1}
+.booking-form--unified .form-field input,
+.booking-form--unified .form-field select,
+.booking-form--unified .form-field textarea{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.booking-form--unified .form-field input,
+.booking-form--unified .form-field select{height:50px;padding:0 14px}
+.booking-form--unified .form-field textarea{min-height:88px}
+.booking-form--unified .form-field label{font-size:10px;line-height:1.45}
+.booking-form__head h3{margin:0}
+.booking-switch{min-width:0}
+.booking-switch__option{min-width:0}
+.booking-switch__option small{white-space:normal}
+.booking-form--unified .booking-form__submit{width:100%;max-width:100%}
+
+/* Custom date field and a calendar centred in the viewport on every screen. */
+.form-field--date{min-width:0}
+.date-picker{position:relative;width:100%;min-width:0}
+.date-picker__display{
+  width:100%;
+  min-width:0;
+  padding:0 48px 0 15px!important;
+  text-align:left;
+  cursor:pointer;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.date-picker__display::placeholder{color:#879486}
+.date-picker__display:focus{outline:none}
+.date-picker__icon{
+  position:absolute;top:50%;right:15px;display:grid;place-items:center;
+  width:21px;height:21px;transform:translateY(-50%);color:#9a756e;pointer-events:none;
+}
+.date-picker__icon svg{display:block;width:20px;height:20px}
+.date-picker__backdrop[hidden]{display:none!important}
+.date-picker__backdrop{
+  position:fixed;inset:0;z-index:2000;display:grid;place-items:center;
+  padding:20px;background:rgba(5,16,29,.48);backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
+}
+.date-picker__dialog{
+  position:relative;width:min(100%,360px);max-height:min(90dvh,560px);overflow:auto;
+  padding:23px;border:1px solid rgba(255,255,255,.82);border-radius:24px;
+  background:#fbfcf8;box-shadow:0 28px 90px rgba(5,18,32,.28);
+  color:#344438;animation:calendar-in .18s ease-out both;
+}
+@keyframes calendar-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.date-picker__header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:17px;border-bottom:1px solid rgba(112,132,112,.15)}
+.date-picker__eyebrow{color:#a87973;font-size:8px;font-weight:850;letter-spacing:.16em}
+.date-picker__header h3{margin:5px 0 0;color:#26352a;font-size:22px;font-weight:800;text-transform:capitalize}
+.date-picker__close,.date-picker__navigation button{
+  display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(112,132,112,.16);
+  border-radius:50%;background:#fff;color:#526652;cursor:pointer;font-size:24px;line-height:1;
+}
+.date-picker__navigation{display:flex;justify-content:space-between;margin:15px 0 10px}
+.date-picker__navigation button:disabled{opacity:.3;cursor:not-allowed}
+.date-picker__weekdays,.date-picker__days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.date-picker__weekdays{margin-bottom:7px}
+.date-picker__weekdays span{display:grid;place-items:center;height:30px;color:#929c8e;font-size:10px;font-weight:800}
+.date-picker__days{grid-auto-rows:40px}
+.date-picker__day{
+  display:grid;place-items:center;min-width:0;border:0;border-radius:12px;background:transparent;
+  color:#3e4c40;font:700 12px/1 inherit;cursor:pointer;transition:background .15s,color .15s;
+}
+.date-picker__day:hover:not(:disabled){background:#e8eee5}
+.date-picker__day:disabled{color:#c4cbc0;cursor:not-allowed}
+.date-picker__day.is-today{box-shadow:inset 0 0 0 1px #b68a80}
+.date-picker__day.is-selected{background:#8fbaff;color:#07172b;box-shadow:none}
+.date-picker__blank{min-width:0}
+.date-picker__footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(112,132,112,.15);color:#929c8e;font-size:10px}
+.date-picker__footer button{padding:9px 13px;border:0;border-radius:99px;background:#edf2e9;color:#526652;font-size:10px;font-weight:800;cursor:pointer}
+.date-picker button:focus-visible{outline:3px solid rgba(98,145,197,.4);outline-offset:2px}
+
+@media(max-width:1100px){
+  .parcel-section{grid-template-columns:minmax(0,1fr);gap:30px}
+  .parcel-section__visual{width:min(100%,720px);aspect-ratio:1.7 / 1;justify-self:center}
+  .parcel-section__copy{width:min(100%,760px);justify-self:center}
+  .booking-section{grid-template-columns:minmax(0,1fr);gap:26px}
+  .booking-intro{max-width:760px}
+  .booking-intro>p:not(.section-kicker){max-width:620px}
+  .booking-form--unified{width:100%}
+}
+@media(max-width:800px){
+  .parcel-section{grid-template-columns:minmax(0,1fr);gap:25px;padding-top:64px;padding-bottom:68px}
+  .parcel-section__visual{width:100%;min-height:0;aspect-ratio:1.48 / 1;border-radius:26px}
+  .parcel-section__copy{width:100%}
+  .parcel-section h2{font-size:clamp(34px,7vw,48px)}
+  .parcel-dropoff .parcel-details{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .booking-section{width:calc(100% - 40px);padding-top:12px;padding-bottom:72px}
+  .booking-form--unified{padding:24px 22px 22px;border-radius:24px}
+  .booking-form--unified .form-field input,.booking-form--unified .form-field select{height:48px}
+}
+@media(max-width:560px){
+  .parcel-section{width:calc(100% - 32px);gap:22px;padding-top:54px;padding-bottom:60px}
+  .parcel-section__visual{aspect-ratio:1.3 / 1;border-radius:22px}
+  .parcel-section h2{font-size:clamp(31px,8.5vw,41px);line-height:1.04}
+  .parcel-section__lead{font-size:11px;line-height:1.7}
+  .parcel-dropoff{padding:15px 14px 12px}
+  .parcel-dropoff .parcel-details{grid-template-columns:minmax(0,1fr)}
+  .booking-section{width:calc(100% - 32px);gap:22px}
+  .booking-intro h2{font-size:clamp(32px,8.5vw,43px)}
+  .booking-form--unified{padding:20px 16px 18px;border-radius:21px}
+  .booking-switch__option{grid-template-columns:20px minmax(0,1fr);gap:2px 6px;padding:8px 7px}
+  .booking-switch__option svg{width:18px;height:18px}
+  .booking-switch__option span{font-size:10px}
+  .booking-switch__option small{font-size:7px;line-height:1.3}
+  .booking-fields,.booking-fields--route{grid-template-columns:minmax(0,1fr);gap:12px}
+  .booking-fields .form-field--full{grid-column:1/-1}
+  .booking-form--unified .form-field label{font-size:9px}
+  .booking-form--unified .form-field input,.booking-form--unified .form-field select{height:48px;padding:0 12px;font-size:16px}
+  .booking-form--unified .form-field textarea{font-size:16px}
+  .date-picker__display{padding-right:44px!important}
+  .date-picker__backdrop{padding:14px}
+  .date-picker__dialog{width:min(100%,350px);padding:19px;border-radius:21px}
+  .date-picker__days{grid-auto-rows:39px;gap:4px}
+}
+@media(max-width:360px){
+  .booking-section{width:calc(100% - 26px)}
+  .booking-form--unified{padding:18px 13px 16px}
+  .booking-switch__option small{font-size:6.5px}
+  .date-picker__dialog{padding:16px}
+  .date-picker__days{grid-auto-rows:36px}
+}
+@media(prefers-reduced-motion:reduce){
+  .date-picker__dialog{animation:none}
+  .date-picker__day{transition:none}
+}
