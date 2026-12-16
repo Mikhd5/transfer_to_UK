@@ -57,10 +57,11 @@
     revealItems.forEach(item => item.classList.add('is-visible'));
   }
 
+  // Booking: two-way passenger routes, separate parcel handover point, one WhatsApp flow.
   const bookingDateInput = document.getElementById('trip-date');
   if (bookingDateInput) {
-    const today = new Date();
-    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    const now = new Date();
+    const localToday = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     bookingDateInput.min = localToday;
   }
 
@@ -68,15 +69,48 @@
   const status = document.getElementById('formStatus');
   const modeButtons = form ? [...form.querySelectorAll('[data-booking-mode]')] : [];
   const modePanels = form ? [...form.querySelectorAll('[data-booking-panel]')] : [];
-  const fromSelect = document.getElementById('booking-from');
-  const toSelect = document.getElementById('booking-to');
-  const fromOtherWrap = document.getElementById('booking-from-other-wrap');
-  const toOtherWrap = document.getElementById('booking-to-other-wrap');
-  const fromOtherInput = document.getElementById('booking-from-other');
-  const toOtherInput = document.getElementById('booking-to-other');
-  const parcelOriginHint = document.getElementById('parcelOriginHint');
 
-  const syncCustomCity = (select, wrap, input) => {
+  const tripDirection = document.getElementById('trip-direction');
+  const tripFrom = document.getElementById('trip-from');
+  const tripTo = document.getElementById('trip-to');
+  const tripFromLabel = document.getElementById('trip-from-label');
+  const tripToLabel = document.getElementById('trip-to-label');
+  const tripAddressLabel = document.getElementById('trip-address-label');
+  const tripFromOtherWrap = document.getElementById('trip-from-other-wrap');
+  const tripToOtherWrap = document.getElementById('trip-to-other-wrap');
+  const tripFromOther = document.getElementById('trip-from-other');
+  const tripToOther = document.getElementById('trip-to-other');
+
+  const parcelTo = document.getElementById('parcel-to-city');
+  const parcelToOtherWrap = document.getElementById('parcel-to-other-wrap');
+  const parcelToOther = document.getElementById('parcel-to-other');
+
+  const UA_CITIES = ['Львів', 'Івано-Франківськ'];
+  const UK_CITIES = ['Лондон', 'Кентербері', 'Мейдстоун'];
+
+  const fillCityOptions = (select, cities, placeholder = 'Оберіть місто') => {
+    if (!select) return;
+    const currentValue = select.value;
+    select.replaceChildren();
+
+    const placeholderOption = document.createElement('option');
+    placeholderOption.value = '';
+    placeholderOption.disabled = true;
+    placeholderOption.selected = true;
+    placeholderOption.textContent = placeholder;
+    select.append(placeholderOption);
+
+    [...cities, 'Інше місто'].forEach(city => {
+      const option = document.createElement('option');
+      option.value = city;
+      option.textContent = city;
+      select.append(option);
+    });
+
+    select.value = cities.includes(currentValue) || currentValue === 'Інше місто' ? currentValue : '';
+  };
+
+  const syncOtherCity = (select, wrap, input) => {
     if (!select || !wrap || !input) return;
     const isOther = select.value === 'Інше місто';
     wrap.hidden = !isOther;
@@ -85,19 +119,40 @@
     if (!isOther) input.value = '';
   };
 
-  const syncRouteFields = mode => {
-    if (fromSelect) {
-      const isParcel = mode === 'parcel';
-      if (isParcel) fromSelect.value = 'Долина';
-      fromSelect.disabled = isParcel;
-      fromSelect.setAttribute('aria-disabled', String(isParcel));
+  const updateTripRoute = (resetChoices = false) => {
+    if (!tripDirection || !tripFrom || !tripTo) return;
+    const ukToUa = tripDirection.value === 'Велика Британія → Україна';
+    const originCities = ukToUa ? UK_CITIES : UA_CITIES;
+    const destinationCities = ukToUa ? UA_CITIES : UK_CITIES;
+
+    if (resetChoices) {
+      tripFrom.value = '';
+      tripTo.value = '';
     }
-    syncCustomCity(fromSelect, fromOtherWrap, fromOtherInput);
-    syncCustomCity(toSelect, toOtherWrap, toOtherInput);
+    fillCityOptions(tripFrom, originCities);
+    fillCityOptions(tripTo, destinationCities);
+
+    if (tripFromLabel) tripFromLabel.textContent = ukToUa
+      ? 'Місто відправлення у Великій Британії'
+      : 'Місто відправлення в Україні';
+    if (tripToLabel) tripToLabel.textContent = ukToUa
+      ? 'Місто прибуття в Україні'
+      : 'Місто прибуття у Великій Британії';
+    if (tripAddressLabel) tripAddressLabel.innerHTML = ukToUa
+      ? 'Адреса або деталі місця посадки / висадки в Україні <span>(необов’язково)</span>'
+      : 'Адреса або деталі місця посадки / висадки у Великій Британії <span>(необов’язково)</span>';
+
+    syncOtherCity(tripFrom, tripFromOtherWrap, tripFromOther);
+    syncOtherCity(tripTo, tripToOtherWrap, tripToOther);
   };
 
-  fromSelect?.addEventListener('change', () => syncCustomCity(fromSelect, fromOtherWrap, fromOtherInput));
-  toSelect?.addEventListener('change', () => syncCustomCity(toSelect, toOtherWrap, toOtherInput));
+  tripDirection?.addEventListener('change', () => updateTripRoute(true));
+  tripFrom?.addEventListener('change', () => syncOtherCity(tripFrom, tripFromOtherWrap, tripFromOther));
+  tripTo?.addEventListener('change', () => syncOtherCity(tripTo, tripToOtherWrap, tripToOther));
+  parcelTo?.addEventListener('change', () => syncOtherCity(parcelTo, parcelToOtherWrap, parcelToOther));
+
+  fillCityOptions(parcelTo, UK_CITIES);
+  updateTripRoute(false);
 
   const setBookingMode = mode => {
     if (!form || !['trip', 'parcel'].includes(mode)) return;
@@ -119,8 +174,6 @@
       });
     });
 
-    syncRouteFields(mode);
-    if (parcelOriginHint) parcelOriginHint.hidden = mode !== 'parcel';
     if (status) status.textContent = '';
   };
 
@@ -129,9 +182,17 @@
   });
   setBookingMode('trip');
 
-  const getCityValue = (select, otherInput) => {
+  const selectedCity = (select, otherInput) => {
     if (!select) return '';
-    return select.value === 'Інше місто' ? (otherInput?.value.trim() || 'Інше місто') : select.value;
+    return select.value === 'Інше місто'
+      ? (otherInput?.value.trim() || 'Інше місто')
+      : select.value;
+  };
+
+  const formatBookingDate = value => {
+    if (!value) return '';
+    const [year, month, day] = value.split('-');
+    return [day, month, year].join('.');
   };
 
   form?.addEventListener('submit', event => {
@@ -140,64 +201,81 @@
 
     const data = new FormData(form);
     const mode = form.dataset.mode || 'trip';
-    const departureCity = mode === 'parcel'
-      ? 'Долина — Нова пошта №1'
-      : getCityValue(fromSelect, fromOtherInput);
-    const arrivalCity = getCityValue(toSelect, toOtherInput);
+    let fields = [];
 
-    const common = [
-      'Доброго дня! Хочу залишити заявку на TRANSFER TO UK.',
-      '',
-      `Тип заявки: ${mode === 'trip' ? 'Пасажирська поїздка' : 'Передача посилки'}`,
-      `Напрямок: ${data.get('direction')}`,
-      `Місто відправлення: ${departureCity}`,
-      `Місто прибуття: ${arrivalCity}`
-    ];
+    if (mode === 'trip') {
+      const direction = data.get('trip_direction');
+      const from = selectedCity(tripFrom, tripFromOther);
+      const to = selectedCity(tripTo, tripToOther);
+      fields = [
+        'Доброго дня! Хочу забронювати поїздку через TRANSFER TO UK.',
+        '',
+        'ЗАЯВКА НА ПОЇЗДКУ',
+        `Напрямок: ${direction}`,
+        `Маршрут: ${from} → ${to}`,
+        `Дата поїздки: ${formatBookingDate(data.get('trip_date'))}`,
+        `Кількість пасажирів: ${data.get('passengers')}`,
+        `Адреса / місце посадки або висадки: ${data.get('trip_address') || 'Не вказано'}`,
+        '',
+        'КОНТАКТНІ ДАНІ',
+        `Ім’я: ${data.get('trip_name')}`,
+        `Телефон: ${data.get('trip_phone')}`,
+        `Коментар: ${data.get('details') || 'Немає'}`,
+        '',
+        'Будь ласка, повідомте про наявність місць і підтвердіть деталі поїздки.'
+      ];
+    } else {
+      const parcelDestination = selectedCity(parcelTo, parcelToOther);
+      fields = [
+        'Доброго дня! Хочу оформити доставку посилки через TRANSFER TO UK.',
+        '',
+        'ЗАЯВКА НА ПОСИЛКУ',
+        'Напрямок доставки: Україна → Велика Британія',
+        `Місто відправника: ${data.get('parcel_from_city')}`,
+        `Місто отримання: ${parcelDestination}`,
+        'Пункт передачі перевізнику: Нова пошта №1, м. Долина',
+        'Контакт у пункті приймання: Беляк Василь, +380 988 536 842',
+        `Тип відправлення: ${data.get('parcel_type')}`,
+        `Орієнтовна вага: ${data.get('parcel_weight') ? data.get('parcel_weight') + ' кг' : 'Не вказана'}`,
+        `Адреса отримувача: ${data.get('parcel_recipient_address')}`,
+        `Телефон отримувача: ${data.get('parcel_recipient_phone')}`,
+        `Ім’я відправника: ${data.get('parcel_sender_name')}`,
+        `Телефон відправника: ${data.get('parcel_sender_phone')}`,
+        `Вміст посилки: ${data.get('parcel_content') || 'Не вказано'}`,
+        `Коментар: ${data.get('details') || 'Немає'}`,
+        '',
+        'Будь ласка, підтвердіть можливість доставки, умови та вартість.'
+      ];
+    }
 
-    const tripDetails = [
-      `Дата поїздки: ${data.get('trip_date')}`,
-      `Кількість пасажирів: ${data.get('passengers')}`,
-      `Адреса прибуття / висадки: ${data.get('trip_dropoff_address')}`,
-      `Ім’я: ${data.get('trip_name')}`,
-      `Телефон: ${data.get('trip_phone')}`
-    ];
-
-    const parcelDetails = [
-      `Тип відправлення: ${data.get('parcel_type')}`,
-      `Орієнтовна вага: ${data.get('parcel_weight') ? data.get('parcel_weight') + ' кг' : 'Не вказана'}`,
-      `Адреса отримувача: ${data.get('parcel_recipient_address')}`,
-      `Телефон отримувача: ${data.get('parcel_recipient_phone')}`,
-      `Вміст посилки: ${data.get('parcel_content') || 'Не вказано'}`
-    ];
-
-    const fields = [
-      ...common,
-      '',
-      ...(mode === 'trip' ? tripDetails : parcelDetails),
-      '',
-      `Додаткова інформація: ${data.get('details') || 'Немає'}`
-    ];
-
-    const whatsappUrl = `https://wa.me/380988536842?text=${encodeURIComponent(fields.join('\n'))}`;
-    if (status) status.textContent = 'Відкриваємо WhatsApp із підготовленою заявкою…';
+    const whatsappUrl = `https://wa.me/380988536842?text=${encodeURIComponent(fields.join('\\n'))}`;
     const opened = window.open(whatsappUrl, '_blank');
-    if (opened) opened.opener = null;
-    else window.location.href = whatsappUrl;
+    if (opened) {
+      try { opened.opener = null; } catch { /* Browser-specific safety fallback. */ }
+      if (status) status.textContent = 'Заявку підготовлено. У WhatsApp перевірте повідомлення та натисніть «Надіслати».';
+    } else {
+      if (status) {
+        status.textContent = 'Браузер заблокував нову вкладку. Натисніть, щоб відкрити WhatsApp: ';
+        const link = document.createElement('a');
+        link.href = whatsappUrl;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'Відкрити WhatsApp із заявкою';
+        status.append(link);
+      }
+    }
   });
 
-  // Parcel section now points to the single unified booking form.
+  // Parcel information card only redirects to the unified form; it is not a second booking flow.
   const parcelBookingLink = document.getElementById('parcelBookingLink');
   parcelBookingLink?.addEventListener('click', () => {
     setBookingMode('parcel');
-    const fromInput = document.getElementById('booking-from');
-    if (fromInput) fromInput.value = 'Долина';
-
     document.getElementById('booking')?.scrollIntoView({
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
       block: 'start'
     });
     window.setTimeout(() => {
-      document.getElementById('parcel-weight')?.focus({ preventScroll: true });
+      document.getElementById('parcel-from-city')?.focus({ preventScroll: true });
     }, 450);
   });
 
