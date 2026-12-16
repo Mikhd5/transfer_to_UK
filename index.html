@@ -112,36 +112,68 @@
       </div>
     </section>
 
-    <section class="routes-section" id="routes">
+    <section class="routes-section route-section--pass" id="routes">
       <div class="routes-section__inner">
-        <div class="section-heading section-heading--light reveal">
-          <div><p class="section-kicker">02 — ГЕОГРАФІЯ</p><h2>Знайомі міста.<br><em>Спільний маршрут.</em></h2></div>
-          <p class="section-heading__aside">На банері вказані міста відправлення та прибуття. Наявність конкретної поїздки й точки посадки узгоджуйте з перевізником.</p>
+        <div class="route-intro reveal">
+          <div class="route-intro__copy">
+            <p class="section-kicker">02 — НАШ НАПРЯМОК</p>
+            <h2>Україна <span class="route-intro__arrow">↗</span><br><em>Велика Британія.</em></h2>
+          </div>
+          <p class="route-intro__aside">Пасажирські перевезення та доставка посилок між Україною й містами Великої Британії.</p>
         </div>
-        <div class="route-map route-map--editorial reveal">
-          <div class="route-map__head">
-            <div class="route-map__head-title">
-              <span class="route-map__eyebrow">TRANSFER TO UK / 01</span>
-              <strong>Маршрут між Україною та Великою Британією</strong>
-            </div>
-            <div class="route-map__direction"><span>UA</span><b>→</b><span>UK</span></div>
+
+        <div class="route-pass reveal">
+          <div class="route-pass__top">
+            <span class="route-pass__eyebrow"><i></i> МІЖНАРОДНИЙ МАРШРУТ</span>
+            <span class="route-pass__number">TRANSFER TO UK <b>№ 01</b></span>
           </div>
-          <div class="route-map__canvas">
-            <img src="/assets/europe-route-map.svg" alt="Карта Європи з напрямком маршруту з України до Великої Британії" loading="lazy" decoding="async">
+
+          <div class="route-pass__journey">
+            <div class="route-pass__country route-pass__country--from">
+              <div class="route-pass__label">ВІДПРАВЛЕННЯ <span>FROM</span></div>
+              <div class="route-pass__country-title">
+                <span class="route-pass__flag route-pass__flag--ua" aria-label="Прапор України"><i></i></span>
+                <h3>Україна</h3>
+              </div>
+              <div class="route-pass__cities">
+                <span>Івано-Франківськ</span>
+                <span>Львів</span>
+              </div>
+            </div>
+
+            <div class="route-pass__connector" aria-label="Маршрут автомобільним транспортом">
+              <div class="route-pass__line"><i></i><span class="route-pass__bus" aria-hidden="true">
+                <svg viewBox="0 0 52 34" fill="none">
+                  <path d="M7 5.5C7 3.57 8.57 2 10.5 2h26C40.09 2 43 4.91 43 8.5V26H7V5.5Z" stroke="currentColor" stroke-width="1.7"/>
+                  <path d="M8 16h34M14 7h8v8h-8zM27 7h8v8h-8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M13 26v2.5a2.5 2.5 0 0 0 5 0V26m16 0v2.5a2.5 2.5 0 0 0 5 0V26" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                  <path d="M3 21h4m36 0h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </span><i></i></div>
+              <span class="route-pass__connector-caption">ЄВРОПЕЙСЬКИЙ ШЛЯХ</span>
+            </div>
+
+            <div class="route-pass__country route-pass__country--to">
+              <div class="route-pass__label">ПРИБУТТЯ <span>TO</span></div>
+              <div class="route-pass__country-title">
+                <span class="route-pass__flag route-pass__flag--uk" aria-label="Прапор Великої Британії">
+                  <svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" fill="#012169"/><path d="M-5 -5L47 47M47 -5L-5 47" stroke="#fff" stroke-width="10"/><path d="M-5 -5L47 47M47 -5L-5 47" stroke="#C8102E" stroke-width="4"/><path d="M21 0V42M0 21H42" stroke="#fff" stroke-width="13"/><path d="M21 0V42M0 21H42" stroke="#C8102E" stroke-width="6"/></svg>
+                </span>
+                <h3>Велика Британія</h3>
+              </div>
+              <div class="route-pass__cities">
+                <span>Лондон</span>
+                <span>Кентербері</span>
+                <span>Мейдстоун</span>
+              </div>
+            </div>
           </div>
-          <div class="route-map__details">
-            <div class="route-map__detail">
-              <span class="route-map__detail-index">01</span>
-              <div><small>ВІДПРАВЛЕННЯ</small><b>Україна</b><p>Івано-Франківськ <i>·</i> Львів</p></div>
-            </div>
-            <div class="route-map__detail-separator"><span>НАПРЯМОК</span><b>→</b></div>
-            <div class="route-map__detail route-map__detail--destination">
-              <span class="route-map__detail-index">02</span>
-              <div><small>ПРИБУТТЯ</small><b>Велика Британія</b><p>Лондон <i>·</i> Кентербері <i>·</i> Мейдстоун</p></div>
-            </div>
+
+          <div class="route-pass__bottom">
+            <div class="route-pass__services"><span>ПАСАЖИРИ</span><i></i><span>ПОСИЛКИ</span></div>
+            <a href="https://wa.me/380988536842" target="_blank" rel="noopener">Уточнити маршрут <b>↗</b></a>
           </div>
         </div>
-        <div class="routes-note reveal"><span class="routes-note__spark">✳</span><span>Не знайшли своє місто?</span><b>Напишіть — уточнимо можливість маршруту.</b><a href="https://wa.me/380988536842" target="_blank" rel="noopener">Запитати у WhatsApp ↗</a></div>
       </div>
     </section>
 
