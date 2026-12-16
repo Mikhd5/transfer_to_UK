@@ -135,64 +135,21 @@
     else window.location.href = whatsappUrl;
   });
 
-  // Interactive parcel request: destination + parcel type are carried into WhatsApp.
-  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const parcelConfig = document.getElementById('parcelConfig');
-  if (parcelConfig) {
-    const destinations = [...parcelConfig.querySelectorAll('[data-destination]')];
-    const types = [...parcelConfig.querySelectorAll('[data-kind]')];
-    const parcelArt = document.getElementById('parcelArt');
-    const visualDestination = document.getElementById('parcelVisualDestination');
-    const parcelChoice = document.getElementById('parcelChoice');
-    const parcelRouteLabel = document.getElementById('parcelRouteLabel');
-    const parcelSubmit = document.getElementById('parcelSubmit');
-    let selectedDestination = 'Лондон';
-    let selectedKind = 'box';
-    let selectedKindLabel = 'Коробка / посилка';
+  // Parcel section now points to the single unified booking form.
+  const parcelBookingLink = document.getElementById('parcelBookingLink');
+  parcelBookingLink?.addEventListener('click', () => {
+    setBookingMode('parcel');
+    const fromInput = document.getElementById('booking-from');
+    if (fromInput) fromInput.value = 'Долина';
 
-    const syncParcelSelection = () => {
-      destinations.forEach(button => {
-        const active = button.dataset.destination === selectedDestination;
-        button.classList.toggle('is-active', active);
-        button.setAttribute('aria-pressed', String(active));
-      });
-      types.forEach(button => {
-        const active = button.dataset.kind === selectedKind;
-        button.classList.toggle('is-active', active);
-        button.setAttribute('aria-pressed', String(active));
-      });
-      if (parcelArt) parcelArt.dataset.kind = selectedKind;
-      const destinationEnglish = { 'Лондон':'LONDON', 'Кентербері':'CANTERBURY', 'Мейдстоун':'MAIDSTONE' };
-      if (visualDestination) visualDestination.textContent = `TO ${destinationEnglish[selectedDestination] || selectedDestination.toUpperCase()}`;
-      if (parcelChoice) parcelChoice.textContent = `${selectedKindLabel} · ${selectedDestination}`;
-      if (parcelRouteLabel) parcelRouteLabel.textContent = `Долина → ${selectedDestination}`;
-    };
-
-    destinations.forEach(button => button.addEventListener('click', () => {
-      selectedDestination = button.dataset.destination;
-      syncParcelSelection();
-    }));
-    types.forEach(button => button.addEventListener('click', () => {
-      selectedKind = button.dataset.kind;
-      selectedKindLabel = button.dataset.label;
-      syncParcelSelection();
-    }));
-    parcelSubmit?.addEventListener('click', () => {
-      setBookingMode('parcel');
-      const fromInput = document.getElementById('booking-from');
-      const toInput = document.getElementById('booking-to');
-      const contentInput = document.getElementById('parcel-content');
-      if (fromInput) fromInput.value = 'Долина';
-      if (toInput) toInput.value = selectedDestination;
-      if (contentInput) contentInput.value = selectedKindLabel;
-      document.getElementById('booking')?.scrollIntoView({
-        behavior: reducedMotionQuery.matches ? 'auto' : 'smooth',
-        block: 'start'
-      });
-      window.setTimeout(() => document.getElementById('sender-name')?.focus({ preventScroll: true }), 450);
+    document.getElementById('booking')?.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start'
     });
-    syncParcelSelection();
-  }
+    window.setTimeout(() => {
+      document.getElementById('parcel-weight')?.focus({ preventScroll: true });
+    }, 450);
+  });
 
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
