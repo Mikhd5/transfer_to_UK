@@ -26,18 +26,17 @@ Passenger details: date (today or later), passenger count, optional pickup / dro
 
 ### Parcel delivery
 
-The current parcel service flow is Ukraine → United Kingdom.
-
-- The sender enters the city they are sending the parcel from.
-- The destination city is selected from London, Canterbury, Maidstone or **Other city**.
+The current parcel service flow is Ukraine → United Kingdom. It collects the information needed for a useful first enquiry:
+- Sender's city and UK destination city (including an **Other city** option).
 - Parcel type: documents, personal belongings, or box / parcel.
-- Optional estimated weight and contents.
-- Required UK recipient address and phone.
-- Sender name and phone for contact.
+- Contents description (required) and approximate weight (optional).
+- Recipient's full UK street address, house / flat and postcode.
+- Sender's full name and phone.
+- Recipient's full name and phone.
 
-**Important:** Dolyna is not the sender's city. It is the carrier's parcel handover point: Nova Poshta branch No. 1, Dolyna. The form shows it separately and includes it in the WhatsApp request as the carrier handover point.
+The Dolyna / Nova Poshta handover point is shown in the parcel information section on the page. It is intentionally not repeated as a form field or in the WhatsApp request. It is the carrier's intake point, not the sender's city.
 
-Both booking modes prepare a structured WhatsApp message to **+380 988 536 842**. Visitors review and send the message themselves; form submissions are not stored by this static website.
+Both modes prepare a structured WhatsApp message to **+380 988 536 842**. Visitors review and send the message themselves; form submissions are not stored by this static website.
 
 ## Media and brand assets
 
@@ -46,6 +45,7 @@ Both booking modes prepare a structured WhatsApp message to **+380 988 536 842**
 - `london-poster.webp` — shared video poster and social preview.
 - `assets/transfer-to-uk-passengers.jpg` — passenger-service card photo.
 - `assets/transfer-to-uk-parcels.jpg` — parcel-service card photo.
+- `assets/Mercedes-Benz Sprinter vid Westminsterpalatset.png` — uploaded photo for the personal-contact section.
 - `assets/transfer-to-uk-round.webp` — brand emblem used in the header and footer.
 - `favicon.svg` — custom minimal route mark.
 
@@ -53,4 +53,4 @@ The hero videos respect the device's reduced-motion preference. The page uses lo
 
 ## Content to confirm before launch
 
-Confirm the actual route availability / schedule in both passenger directions, destination coverage, passenger and baggage conditions, parcel terms, the precise carrier handover address in Dolyna, and the intended WhatsApp contact.
+Confirm the actual route availability / schedule in both passenger directions, destination coverage, passenger and baggage conditions, parcel terms, the precise carrier handover point in Dolyna, and the intended WhatsApp contact.
