@@ -62,3 +62,8 @@ Confirm the actual route availability / schedule in both passenger directions, d
 The parcel section uses its dedicated `parcel-hero.jpg` image. The route graphic uses inline SVG, not an external stock-photo request. The booking calendar is a viewport-centred accessible dialog with keyboard focus handling. Hero video playback is skipped when the browser requests reduced motion, data saving, or reports a 2G connection. Scroll reveals, staggered route panels, and small hover transitions respect the reduced-motion preference.
 
 The static form does not store or automatically submit personal data. It builds a WhatsApp message addressed to the listed contact; the visitor must review and send it in WhatsApp.
+
+
+## Interface iconography
+
+Action icons use inline SVG paths with a shared stroke style. Text-only arrow glyphs are not used as decorative icons; route direction is written as plain text, and the route graphic remains a purpose-drawn inline SVG.

@@ -73,11 +73,11 @@
       <section class="date-picker__dialog" id="tripDateCalendar" role="dialog" aria-modal="true" aria-labelledby="tripDateMonth">
         <header class="date-picker__header">
           <div><span class="date-picker__eyebrow">TRANSFER TO UK</span><h3 id="tripDateMonth" aria-live="polite"></h3></div>
-          <button class="date-picker__close" type="button" aria-label="Закрити календар">×</button>
+          <button class="date-picker__close" type="button" aria-label="Закрити календар"><svg class="ui-icon ui-icon--close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12"/><path d="m18 6-12 12"/></svg></button>
         </header>
         <div class="date-picker__navigation">
-          <button type="button" data-date-prev aria-label="Попередній місяць">‹</button>
-          <button type="button" data-date-next aria-label="Наступний місяць">›</button>
+          <button type="button" data-date-prev aria-label="Попередній місяць"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button type="button" data-date-next aria-label="Наступний місяць"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button>
         </div>
         <div class="date-picker__weekdays" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Нд</span></div>
         <div class="date-picker__days" id="tripDateDays"></div>
@@ -284,7 +284,7 @@
 
   const updateTripRoute = (resetChoices = false) => {
     if (!tripDirection || !tripFrom || !tripTo) return;
-    const ukToUa = tripDirection.value === 'Велика Британія → Україна';
+    const ukToUa = tripDirection.value === 'Велика Британія — Україна';
     const originCities = ukToUa ? UK_CITIES : UA_CITIES;
     const destinationCities = ukToUa ? UA_CITIES : UK_CITIES;
 
@@ -382,7 +382,7 @@
         '',
         'ЗАЯВКА НА ПОЇЗДКУ',
         `Напрямок: ${direction}`,
-        `Маршрут: ${from} → ${to}`,
+        `Маршрут: ${from} — ${to}`,
         `Дата поїздки: ${formatBookingDate(data.get('trip_date'))}`,
         `Кількість пасажирів: ${data.get('passengers')}`,
         `Адреса / місце посадки або висадки: ${data.get('trip_address') || 'Не вказано'}`,
