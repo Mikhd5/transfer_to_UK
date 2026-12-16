@@ -12,11 +12,13 @@ Use the repository as a static project. Framework preset: **Other**. Build comma
 
 ## Unified booking form
 
-The booking section uses one form with two modes:
-- **Passenger trip:** direction, departure and arrival cities, travel date, passenger count, contact name and phone.
-- **Parcel delivery:** direction, departure and arrival cities, estimated weight, parcel contents, sender and recipient contacts.
+All requests are submitted through one form with two modes:
+- **Passenger trip:** route, travel date, passenger count, contact name and phone.
+- **Parcel delivery:** route, estimated weight, parcel contents, sender and recipient contacts.
 
-The parcel section's destination and parcel-type selector transfers its choices into the unified form. Both modes prepare a structured WhatsApp message to **+380 988 536 842**. Visitors review and send the message themselves; form submissions are not stored by this static website.
+The parcel information section only displays the fixed drop-off point and receiving contact in Dolyna. Its call-to-action switches the unified form to **Parcel** mode and pre-fills the departure city. There is no second parcel form or selector.
+
+Both modes prepare a structured WhatsApp message to **+380 988 536 842**. Visitors review and send the message themselves; form submissions are not stored by this static website.
 
 ## Media and brand assets
 
@@ -32,4 +34,4 @@ The hero videos respect the device's reduced-motion preference. The page uses lo
 
 ## Content to confirm before launch
 
-Confirm the actual departure schedule, destination coverage, passenger and baggage conditions, parcel terms, and the intended WhatsApp contact.
+Confirm the actual departure schedule, destination coverage, passenger and baggage conditions, parcel terms, drop-off point details, and the intended WhatsApp contact.
