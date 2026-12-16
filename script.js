@@ -74,6 +74,7 @@
   const toOtherWrap = document.getElementById('booking-to-other-wrap');
   const fromOtherInput = document.getElementById('booking-from-other');
   const toOtherInput = document.getElementById('booking-to-other');
+  const parcelOriginHint = document.getElementById('parcelOriginHint');
 
   const syncCustomCity = (select, wrap, input) => {
     if (!select || !wrap || !input) return;
@@ -119,6 +120,7 @@
     });
 
     syncRouteFields(mode);
+    if (parcelOriginHint) parcelOriginHint.hidden = mode !== 'parcel';
     if (status) status.textContent = '';
   };
 
