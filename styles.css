@@ -101,3 +101,83 @@
 .preloader__art{width:min(76vw,320px);}
 .preloader__logo{width:100%;height:auto;filter:brightness(1.18) contrast(1.08) saturate(1.12) drop-shadow(0 12px 24px rgba(0,0,0,.24));}
 @media(max-width:480px){.preloader__art{width:min(82vw,260px);}.preloader__logo{filter:brightness(1.14) contrast(1.06) saturate(1.1) drop-shadow(0 9px 18px rgba(0,0,0,.22));}}
+
+
+/* Sage glass service cards with dedicated photo panels */
+.services__grid{gap:22px}
+.service{
+  display:flex;
+  min-height:390px;
+  padding:28px 29px 30px;
+  border:1px solid rgba(104,129,111,.22);
+  border-radius:30px;
+  background:linear-gradient(145deg,rgba(235,241,232,.94),rgba(211,223,210,.88));
+  box-shadow:0 18px 42px rgba(49,72,53,.09),inset 0 1px 0 rgba(255,255,255,.82);
+  isolation:isolate;
+  transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
+}
+.service:before{
+  position:absolute;inset:8px;z-index:-1;content:"";
+  border:1px solid rgba(255,255,255,.58);border-radius:23px;pointer-events:none;
+}
+.service:hover{
+  transform:translateY(-5px);
+  border-color:rgba(104,129,111,.38);
+  box-shadow:0 25px 55px rgba(49,72,53,.14),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.service--passengers,.service--cargo{
+  background:linear-gradient(145deg,rgba(235,241,232,.96),rgba(211,223,210,.9));
+}
+.service__top{position:relative;z-index:3;align-items:center}
+.service__index{color:#7b887b}
+.service__icon{
+  width:44px;height:44px;border:1px solid rgba(110,133,112,.18);
+  background:rgba(250,252,247,.72);color:#98736e;
+  box-shadow:0 5px 15px rgba(64,85,65,.06);
+}
+.service__icon svg{width:23px;height:23px}
+.service__content{
+  width:53%;max-width:340px;margin-top:auto;padding-top:34px;
+}
+.service__label{color:#9a716d;font-size:8px;letter-spacing:.15em}
+.service h3{font-size:clamp(28px,3vw,38px);line-height:1.04}
+.service__content>p:not(.service__label){color:#68756b;font-size:11px;line-height:1.75}
+.service .text-link{
+  color:#98716c;border-color:rgba(152,113,108,.32);
+}
+.service__photo{
+  position:absolute;right:22px;bottom:22px;z-index:1;
+  width:40%;height:62%;overflow:hidden;
+  border:1px solid rgba(255,255,255,.8);border-radius:20px;
+  background-color:#c5d0c3;background-position:center;background-size:cover;
+  box-shadow:0 12px 28px rgba(50,65,49,.16),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.service__photo:after{
+  position:absolute;inset:0;content:"";
+  background:linear-gradient(145deg,rgba(30,45,33,.02),rgba(30,45,33,.16));
+}
+.service__photo--passengers{
+  background-image:url("https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=900&q=85");
+  background-position:center 55%;
+}
+.service__photo--cargo{
+  background-image:url("https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=85");
+  background-position:center 55%;
+}
+.service__route{z-index:2;right:auto;left:29px;bottom:20px;color:rgba(120,139,119,.46)}
+.service__route b{background:linear-gradient(90deg,rgba(120,139,119,.15),rgba(152,113,108,.55))}
+@media(max-width:800px){
+  .services__grid{gap:15px}
+  .service{min-height:475px;padding:24px 24px 25px;border-radius:27px}
+  .service__photo{top:82px;right:20px;bottom:auto;left:20px;width:calc(100% - 40px);height:190px;border-radius:18px}
+  .service__content{width:100%;max-width:none;margin-top:205px;padding-top:0;padding-bottom:24px}
+  .service h3{font-size:34px}
+  .service__route{left:24px;bottom:17px}
+}
+@media(max-width:420px){
+  .service{min-height:465px;padding:22px 21px}
+  .service__photo{top:78px;right:17px;left:17px;width:calc(100% - 34px);height:174px}
+  .service__content{margin-top:190px;padding-bottom:24px}
+  .service h3{font-size:31px}
+  .service__route{left:21px}
+}
