@@ -1,4 +1,5 @@
 (() => {
+  document.documentElement.classList.add('js');
   const preloader = document.getElementById('preloader');
   let loaderDismissed = false;
   const hideLoader = () => {
@@ -15,21 +16,31 @@
 
   const menuToggle = document.getElementById('menuToggle');
   const mobileMenu = document.getElementById('mobileMenu');
-  const closeMenu = () => {
-    menuToggle?.setAttribute('aria-expanded', 'false');
-    mobileMenu?.classList.remove('is-open');
-    mobileMenu?.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('menu-open');
+  const menuLinks = mobileMenu ? [...mobileMenu.querySelectorAll('a')] : [];
+  const setMenuOpen = (open, restoreFocus = false) => {
+    menuToggle?.setAttribute('aria-expanded', String(open));
+    menuToggle?.setAttribute('aria-label', open ? 'Закрити меню' : 'Відкрити меню');
+    mobileMenu?.classList.toggle('is-open', open);
+    mobileMenu?.setAttribute('aria-hidden', String(!open));
+    if (mobileMenu) {
+      if (open) mobileMenu.removeAttribute('inert');
+      else mobileMenu.setAttribute('inert', '');
+    }
+    document.body.classList.toggle('menu-open', open);
+    if (restoreFocus) menuToggle?.focus();
+    if (open) menuLinks[0]?.focus({ preventScroll: true });
   };
-  menuToggle?.addEventListener('click', () => {
-    const isOpen = menuToggle.getAttribute('aria-expanded') !== 'true';
-    menuToggle.setAttribute('aria-expanded', String(isOpen));
-    mobileMenu?.classList.toggle('is-open', isOpen);
-    mobileMenu?.setAttribute('aria-hidden', String(!isOpen));
-    document.body.classList.toggle('menu-open', isOpen);
+  const closeMenu = (restoreFocus = false) => setMenuOpen(false, restoreFocus);
+  menuToggle?.addEventListener('click', () => setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true'));
+  menuLinks.forEach(link => link.addEventListener('click', () => closeMenu()));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menuToggle?.getAttribute('aria-expanded') === 'true') closeMenu(true);
   });
-  mobileMenu?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+  document.addEventListener('click', event => {
+    if (menuToggle?.getAttribute('aria-expanded') !== 'true') return;
+    if (mobileMenu?.contains(event.target) || menuToggle?.contains(event.target)) return;
+    closeMenu();
+  });
 
   const revealItems = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
@@ -140,13 +151,37 @@
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
-  // Some mobile browsers delay autoplay until the video receives an explicit play request.
-  const video = document.querySelector('.hero__video');
-  if (video) {
-    const tryPlay = () => video.play().catch(() => {});
-    tryPlay();
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && window.matchMedia('(max-width: 800px)').matches) tryPlay();
+  // Only load the hero video that matches the current viewport.
+  // This avoids downloading the desktop 4K video on mobile devices.
+  const heroMedia = window.matchMedia('(max-width: 800px)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const desktopHeroVideo = document.querySelector('.hero__desktop-video video');
+  const mobileHeroVideo = document.querySelector('.hero__video');
+  let activeHeroVideo = null;
+
+  const syncHeroVideo = () => {
+    const nextVideo = heroMedia.matches ? mobileHeroVideo : desktopHeroVideo;
+    const inactiveVideo = heroMedia.matches ? desktopHeroVideo : mobileHeroVideo;
+    if (inactiveVideo && !inactiveVideo.paused) inactiveVideo.pause();
+    activeHeroVideo = nextVideo;
+    if (!activeHeroVideo || reducedMotion.matches || document.hidden) return;
+    activeHeroVideo.play().catch(() => {
+      // The poster stays visible when autoplay is unavailable or blocked.
     });
+  };
+
+  syncHeroVideo();
+  if (typeof heroMedia.addEventListener === 'function') {
+    heroMedia.addEventListener('change', syncHeroVideo);
+    reducedMotion.addEventListener('change', syncHeroVideo);
+  } else {
+    heroMedia.addListener(syncHeroVideo);
+    reducedMotion.addListener(syncHeroVideo);
   }
+  document.addEventListener('visibilitychange', () => {
+    if (!activeHeroVideo) return;
+    if (document.hidden) activeHeroVideo.pause();
+    else syncHeroVideo();
+  });
+  window.addEventListener('pagehide', () => activeHeroVideo?.pause());
 })();
