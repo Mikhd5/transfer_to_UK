@@ -12,29 +12,32 @@ Use the repository as a static project. Framework preset: **Other**. Build comma
 
 ## Unified booking form
 
-All requests use one form with two modes.
+There is one booking form with two modes.
 
-### Passenger trip
+### Passenger trips
 
-- Departure city: Lviv, Ivano-Frankivsk, Dolyna, or another city.
-- Destination: London, Canterbury, Maidstone, or another city.
-- Travel date (must be today or later).
-- Passenger count (1–9+).
-- Arrival / drop-off address.
-- Passenger name and contact phone.
+The passenger direction can be selected both ways:
+- Ukraine → United Kingdom
+- United Kingdom → Ukraine
+
+The departure and arrival city selectors are rebuilt to match the selected direction. Known cities shown on the site are Lviv, Ivano-Frankivsk, London, Canterbury and Maidstone. Each selector also has **Other city**, which opens a custom city field.
+
+Passenger details: date (today or later), passenger count, optional pickup / drop-off address, name and phone.
 
 ### Parcel delivery
 
-- Drop-off point is fixed to Dolyna, Nova Poshta branch No. 1.
-- Destination: London, Canterbury, Maidstone, or another city.
+The current parcel service flow is Ukraine → United Kingdom.
+
+- The sender enters the city they are sending the parcel from.
+- The destination city is selected from London, Canterbury, Maidstone or **Other city**.
 - Parcel type: documents, personal belongings, or box / parcel.
-- Approximate weight (optional).
-- Recipient's full UK delivery address and phone.
-- Parcel contents / description (optional).
+- Optional estimated weight and contents.
+- Required UK recipient address and phone.
+- Sender name and phone for contact.
 
-The parcel information section only displays the fixed drop-off point and receiving contact in Dolyna. Its call-to-action switches the unified form to **Parcel** mode and pre-fills the departure point. There is no second parcel form or selector.
+**Important:** Dolyna is not the sender's city. It is the carrier's parcel handover point: Nova Poshta branch No. 1, Dolyna. The form shows it separately and includes it in the WhatsApp request as the carrier handover point.
 
-Both modes prepare a structured WhatsApp message to **+380 988 536 842**. Visitors review and send the message themselves; form submissions are not stored by this static website.
+Both booking modes prepare a structured WhatsApp message to **+380 988 536 842**. Visitors review and send the message themselves; form submissions are not stored by this static website.
 
 ## Media and brand assets
 
@@ -50,4 +53,4 @@ The hero videos respect the device's reduced-motion preference. The page uses lo
 
 ## Content to confirm before launch
 
-Confirm the actual departure schedule, destination coverage, passenger and baggage conditions, parcel terms, drop-off point details, and the intended WhatsApp contact.
+Confirm the actual route availability / schedule in both passenger directions, destination coverage, passenger and baggage conditions, parcel terms, the precise carrier handover address in Dolyna, and the intended WhatsApp contact.
