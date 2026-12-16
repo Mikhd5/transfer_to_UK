@@ -1266,3 +1266,56 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .parcel-stamp{font-size:6px}
   .parcel-dropoff__eyebrow{font-size:7px}
 }
+
+
+/* Booking form: clear select states, custom-city fallback and compact field groups */
+.booking-form--unified .form-field select{
+  width:100%;
+  cursor:pointer;
+  color:#344438;
+}
+.booking-form--unified .form-field select:required:invalid{color:#9ba59a}
+.booking-form--unified .form-field select option{color:#344438;background:#fbfcf8}
+.booking-form--unified .form-field select:disabled{
+  cursor:not-allowed;
+  border-style:dashed;
+  border-color:rgba(112,132,112,.2);
+  background:#e4e9e1;
+  color:#748172;
+  opacity:1;
+}
+.booking-form--unified .form-field input[type="date"]{
+  color:#455447;
+  color-scheme:light;
+}
+.booking-custom-city[hidden]{display:none!important}
+.booking-custom-city{
+  margin-top:-1px!important;
+  animation:booking-panel-in .2s ease both;
+}
+.booking-fields--route{align-items:end}
+.booking-fields--route .form-field{min-width:0}
+.booking-mode-panel .booking-fields{align-items:end}
+.booking-mode-panel .form-field--full{grid-column:1/-1}
+.booking-form--unified .form-field input[type="number"]{font-variant-numeric:tabular-nums}
+.booking-form--unified .form-field input:disabled{
+  background:#e4e9e1;
+  color:#7b8778;
+}
+.booking-form--unified .booking-step{margin-top:22px;margin-bottom:12px}
+.booking-form--unified .booking-step small{font-size:8px}
+.booking-form--unified .booking-step__number{width:25px;height:25px;flex-basis:25px}
+.booking-form--unified .booking-form__submit{cursor:pointer}
+.booking-form--unified .booking-form__submit:focus-visible{
+  outline:3px solid rgba(98,145,197,.45);
+  outline-offset:3px;
+}
+@media(max-width:560px){
+  .booking-fields--route{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .booking-fields--route .form-field--full{grid-column:1/-1}
+}
+@media(max-width:390px){
+  .booking-fields--route{grid-template-columns:minmax(0,1fr)}
+  .booking-mode-panel .booking-fields{grid-template-columns:minmax(0,1fr)}
+  .booking-mode-panel .form-field--full{grid-column:1/-1}
+}
