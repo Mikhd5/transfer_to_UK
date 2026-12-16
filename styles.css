@@ -1977,3 +1977,40 @@ html,body{max-width:100%;overflow-x:clip}
   .route-pass__country-card .route-pass__country-title h3{font-size:23px}
   .route-pass__top,.route-pass__bottom{padding:16px 17px}
 }
+
+
+/* Mobile route connector: a clear vertical transition between the two country panels */
+@media(max-width:980px){
+  .route-pass__connector{
+    display:flex!important;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    grid-template-columns:none;
+    grid-template-rows:none;
+    padding:11px 0!important;
+  }
+  .route-pass__route-point{display:none!important}
+  .route-pass__route-line{
+    display:block;
+    flex:0 0 12px;
+    width:1px;
+    min-height:12px;
+    height:12px;
+    border:0;
+    border-left:1px dashed rgba(160,139,125,.55);
+  }
+  .route-pass__vehicle-icon{
+    flex:0 0 36px;
+    width:50px;
+    height:36px;
+  }
+  .route-pass__route-arrow{
+    flex:0 0 20px;
+    width:20px;
+    height:20px;
+  }
+  .route-pass__route-arrow svg{transform:rotate(90deg)}
+  .route-pass__connector-caption{margin-top:2px!important}
+}
