@@ -321,10 +321,10 @@
           <div class="booking-fields">
             <div class="form-field"><label for="parcel-weight">Орієнтовна вага</label><input id="parcel-weight" name="parcel_weight" placeholder="Наприклад, 5 кг"></div>
             <div class="form-field"><label for="parcel-content">Що у посилці?</label><input id="parcel-content" name="parcel_content" placeholder="Короткий опис"></div>
-            <div class="form-field"><label for="sender-name">Ім’я відправника</label><input id="sender-name" name="sender_name" placeholder="Ім’я та прізвище"></div>
-            <div class="form-field"><label for="sender-phone">Телефон відправника</label><input id="sender-phone" name="sender_phone" type="tel" inputmode="tel" placeholder="+380..." minlength="7" maxlength="25" pattern="[+0-9() .-]{7,25}" title="Введіть номер телефону з кодом країни"></div>
-            <div class="form-field"><label for="recipient-name">Ім’я отримувача</label><input id="recipient-name" name="recipient_name" placeholder="Ім’я та прізвище"></div>
-            <div class="form-field"><label for="recipient-phone">Телефон отримувача</label><input id="recipient-phone" name="recipient_phone" type="tel" inputmode="tel" placeholder="+44..." minlength="7" maxlength="25" pattern="[+0-9() .-]{7,25}" title="Введіть номер телефону з кодом країни"></div>
+            <div class="form-field"><label for="sender-name">Ім’я відправника</label><input id="sender-name" name="sender_name" placeholder="Ім’я та прізвище" autocomplete="name" required></div>
+            <div class="form-field"><label for="sender-phone">Телефон відправника</label><input id="sender-phone" name="sender_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380..." minlength="7" maxlength="25" pattern="[+0-9() .-]{7,25}" title="Введіть номер телефону з кодом країни" required></div>
+            <div class="form-field"><label for="recipient-name">Ім’я отримувача</label><input id="recipient-name" name="recipient_name" placeholder="Ім’я та прізвище" required></div>
+            <div class="form-field"><label for="recipient-phone">Телефон отримувача</label><input id="recipient-phone" name="recipient_phone" type="tel" inputmode="tel" placeholder="+44..." minlength="7" maxlength="25" pattern="[+0-9() .-]{7,25}" title="Введіть номер телефону з кодом країни" required></div>
           </div>
         </div>
 
