@@ -10,9 +10,13 @@ Open `index.html` in a browser or serve the repository with any static web serve
 
 Use the repository as a static project. Framework preset: **Other**. Build command: empty. Output directory: `.`.
 
-## Enquiries
+## Unified booking form
 
-The passenger enquiry form and parcel request flow prepare a WhatsApp message to **+380 988 536 842**. Visitors review and send the message themselves. This static website does not store form submissions.
+The booking section uses one form with two modes:
+- **Passenger trip:** direction, departure and arrival cities, travel date, passenger count, contact name and phone.
+- **Parcel delivery:** direction, departure and arrival cities, estimated weight, parcel contents, sender and recipient contacts.
+
+The parcel section's destination and parcel-type selector transfers its choices into the unified form. Both modes prepare a structured WhatsApp message to **+380 988 536 842**. Visitors review and send the message themselves; form submissions are not stored by this static website.
 
 ## Media and brand assets
 
@@ -22,7 +26,7 @@ The passenger enquiry form and parcel request flow prepare a WhatsApp message to
 - `assets/transfer-to-uk-passengers.jpg` — passenger-service card photo.
 - `assets/transfer-to-uk-parcels.jpg` — parcel-service card photo.
 - `assets/transfer-to-uk-round.webp` — brand emblem used in the header and footer.
-- `favicon.svg` — custom route-mark favicon.
+- `favicon.svg` — custom minimal route mark.
 
 The hero videos respect the device's reduced-motion preference. The page uses local photography and inline SVG icons; no remote stock-photo URL is needed.
 
