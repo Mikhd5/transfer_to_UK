@@ -1781,3 +1781,70 @@ html,body{max-width:100%;overflow-x:clip}
   .route-pass__connector{padding:18px 0 20px}
   .route-pass__vehicle-photo{aspect-ratio:16 / 8.5;border-radius:14px}
 }
+
+
+/* Route connector: use a real Lucide bus-front vector icon, not a photograph */
+.route-pass:before{display:none!important;content:none!important}
+.route-pass__journey{
+  grid-template-columns:minmax(0,1fr) minmax(110px,150px) minmax(0,1fr);
+  gap:24px;
+}
+.route-pass__connector{
+  display:grid!important;
+  grid-template-columns:minmax(8px,1fr) 48px minmax(8px,1fr);
+  grid-template-rows:auto auto;
+  align-items:center;
+  justify-items:center;
+  align-self:center;
+  gap:10px 8px;
+  min-width:0;
+  padding:0!important;
+}
+.route-pass__vehicle-photo{display:none!important}
+.route-pass__route-line{
+  display:block;
+  width:100%;
+  height:1px;
+  border-top:1px dashed rgba(160,139,125,.52);
+}
+.route-pass__vehicle-icon{
+  display:grid;
+  place-items:center;
+  width:48px;
+  height:48px;
+  color:#98736d;
+  background:transparent;
+}
+.route-pass__vehicle-icon svg{
+  display:block;
+  width:42px;
+  height:42px;
+}
+.route-pass__connector-caption{
+  grid-column:1/-1;
+  margin:0!important;
+  color:#929d90;
+  font-size:7px;
+  font-weight:800;
+  letter-spacing:.16em;
+  text-align:center;
+}
+.route-pass__bus{display:none!important}
+@media(max-width:800px){
+  .route-pass__journey{
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+  }
+  .route-pass__connector{
+    width:min(100%,290px);
+    margin:0 auto;
+    padding:21px 0!important;
+    grid-template-columns:minmax(10px,1fr) 48px minmax(10px,1fr);
+  }
+  .route-pass__vehicle-icon{width:44px;height:44px}
+  .route-pass__vehicle-icon svg{width:38px;height:38px}
+  .route-pass__connector-caption{font-size:7px}
+}
+@media(max-width:440px){
+  .route-pass__connector{padding:18px 0!important}
+}
