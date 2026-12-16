@@ -1,25 +1,31 @@
 # TRANSFER TO UK — website
 
-Static, responsive website in Ukrainian. No build step or framework required.
+Static, responsive website in Ukrainian. No framework or build step is required.
 
 ## Run locally
 
-Open `index.html` in a browser, or serve this folder with any static web server.
+Open `index.html` in a browser or serve the repository with any static web server.
 
 ## Deploy to Vercel
 
-Import this folder/repository as a static project. Framework preset: **Other**. Build command: empty. Output directory: `.`.
+Use the repository as a static project. Framework preset: **Other**. Build command: empty. Output directory: `.`.
 
-## WhatsApp enquiries
+## Enquiries
 
-The enquiry form builds a message and opens WhatsApp to **+380 988 536 842**. The visitor confirms and sends the message in WhatsApp. No form data is stored by this static website.
+The passenger enquiry form and parcel request flow prepare a WhatsApp message to **+380 988 536 842**. Visitors review and send the message themselves. This static website does not store form submissions.
 
-## Files
+## Media and brand assets
 
-- `london-mobile.mp4` — optimized, muted-colour portrait video supplied for the mobile hero.
-- `london-poster.webp` — compressed poster image from the supplied video, used on desktop and as the video poster.
-- `favicon.svg` — custom minimal route mark.
+- `transfer-to-uk-desktop-4k-under-25mb.mp4` — desktop hero video. Loaded only on desktop.
+- `london-mobile.mp4` — mobile hero video. Loaded only on mobile.
+- `london-poster.webp` — shared video poster and social preview.
+- `assets/transfer-to-uk-passengers.jpg` — passenger-service card photo.
+- `assets/transfer-to-uk-parcels.jpg` — parcel-service card photo.
+- `assets/transfer-to-uk-round.webp` — brand emblem used in the header and footer.
+- `favicon.svg` — custom route-mark favicon.
 
-## Before production
+The hero videos respect the device's reduced-motion preference. The page uses local photography and inline SVG icons; no remote stock-photo URL is needed.
 
-Please confirm the destination cities, actual departure schedule, passenger/baggage conditions, parcel terms, and that the Ukrainian number is the intended WhatsApp recipient.
+## Content to confirm before launch
+
+Confirm the actual departure schedule, destination coverage, passenger and baggage conditions, parcel terms, and the intended WhatsApp contact.
